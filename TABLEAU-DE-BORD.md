@@ -15,9 +15,10 @@ Fil conducteur du projet. Le cadrage complet est dans `LISEZ-MOI.md`.
 ## Décisions VALIDÉES (15 décembre 2026)
 
 - **VALIDÉ — Vision** : l'application est le portail de l'association, pour les gens qui la font vivre, administratif et opérationnel ; pas un « portail de gestion ».
-- **VALIDÉ — Rôles hiérarchiques** : plus on monte, plus on a de droits, avec des domaines réservés. Un rôle par personne ; les fonctions ne donnent aucun accès.
+- **VALIDÉ — Rôles hiérarchiques** : plus on monte, plus on a de droits, avec des domaines réservés. Un ou plusieurs rôles par personne, les droits s'additionnent (modifié par Charles le 15 décembre : « que le truc où on donne les grades puisse donner plus d'un ») ; les fonctions ne donnent aucun accès.
 - **VALIDÉ — Comptabilité** : direction et comptable ; manager en lecture seule, volontairement (bras droit de la directrice).
 - **VALIDÉ — Nom du rôle** : Manager (« Responsable » désigne le même rôle).
+- **VALIDÉ — Rôle Référent technique** (décidé par Charles le 15 décembre ; nom choisi pour ne pas être confondu avec « Responsable » = Manager) : gère l'application de l'intérieur (comptes, réglages, structure du site, journal) ; voit tout comme la Direction, avec engagement de confidentialité et journal de ses actions ; ne décide pas : les rôles des personnes et la validation des dépenses restent à la Direction ; les données de santé des jeunes (suivi « Jeunes et LEVEL ») restent réservées au référent jeunes et handicap. Il se cumule avec un autre rôle (Charles : Référent + Référent technique). Le serveur et la mise en production restent au sous-traitant informatique quand il y en aura un (aujourd'hui : Charles).
 - **VALIDÉ — Une seule saisie des événements**, avec bascule automatique « à venir / aujourd'hui / passé ».
 - **VALIDÉ — Newsletter** : elle passera par l'application (aujourd'hui faite à la main).
 - **VALIDÉ — Site** : on garde à peu près la mise en page et toutes les fonctions du site actuel ; la redirection se fera après validation par l'association.
@@ -36,6 +37,8 @@ Fil conducteur du projet. Le cadrage complet est dans `LISEZ-MOI.md`.
 - [ ] **Nettoyage du prototype — DEMANDÉ** (15 décembre). Pourquoi : coller à la réalité de l'association. Comment : 4 personnes inventées (directrice, manager, référent, stagiaire) ; tous les rôles gardés ; vrai calendrier de la saison à la place des événements fictifs ; « Espace de gestion » renommé « Portail La Mêlée Ouverte ». Où : `app/commun/` (données de démonstration).
 - [ ] **Droits d'accès — DEMANDÉ, plus tard** (chantier séparé). Pourquoi : la matrice du `LISEZ-MOI.md` (partie 8.3) est un brouillon ; les règles sont dispersées dans le code. Comment : faire valider la matrice par Charles, puis une seule matrice lue par tous les écrans. Où : `app/commun/`.
 - [ ] **Référent : rôle ou habilitation ?** — à trancher par Charles (option A : garder le rôle ; option B, PROPOSITION : habilitation accordée par la direction, plus un accès « Gestionnaire de l'application » à part).
+
+- [ ] **Plusieurs rôles par personne et rôle Référent technique — DEMANDÉ** (Charles, 15 décembre : « faire en sorte que le truc où on donne les grades puisse donner plus d'un »). Pourquoi : une personne peut avoir deux casquettes (Charles : référent jeunes et handicap, et référent technique). Comment : chaque personne a une liste de rôles ; les droits sont ceux de tous ses rôles réunis ; l'écran Équipe et comptes donne les rôles par cases à cocher (seuls ceux que l'on a le droit de donner sont cochables ; au moins un rôle) ; ajout du rôle Référent technique (voir décision) ; profils, bandeau et fiche affichent tous les rôles ; les anciennes données à un seul rôle sont converties. Pour la démonstration, Camille Roux (Référent) reçoit aussi le rôle Référent technique. Où : `app/portail/index.html`, `app/portail/editeur-site.html` (droits de l'éditeur du site).
 
 ## Fait
 

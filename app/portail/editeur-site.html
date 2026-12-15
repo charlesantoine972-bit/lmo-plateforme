@@ -81,16 +81,17 @@ let modele = null;            // [{ id, nom, lie, champs: [{ cle, libelle, origi
 const ouverts = new Set();    // blocs dont les textes sont dépliés
 
 // Droits : mêmes rôles que pour l'écran « Site web » du portail (profil choisi dans le portail).
-const ROLES_SITE = ['Direction', 'Manager', 'Référent', 'Administrateur', 'Éditeur'];
+const ROLES_SITE = ['Direction', 'Référent technique', 'Manager', 'Référent', 'Administrateur', 'Éditeur'];
 function profil() {
   try { const s = JSON.parse(localStorage.getItem('lmo-proto-v1') || 'null'); return s?.people?.find(p => p.id === s.user) || null; } catch (e) { return null; }
 }
 function autorise() {
   const p = profil();
-  if (p && p.actif && ROLES_SITE.includes(p.role)) { $('razZone').hidden = false; if ($('siteErreur').dataset.droits) { $('siteErreur').hidden = true; delete $('siteErreur').dataset.droits; } return true; }
+  const roles = p ? (Array.isArray(p.roles) ? p.roles : p.role ? [p.role] : []) : [];
+  if (p && p.actif && roles.some(r => ROLES_SITE.includes(r))) { $('razZone').hidden = false; if ($('siteErreur').dataset.droits) { $('siteErreur').hidden = true; delete $('siteErreur').dataset.droits; } return true; }
   $('siteErreur').dataset.droits = '1';
   $('siteErreur').hidden = false;
-  $('siteErreur').textContent = p ? `Votre rôle (${p.role}) ne permet pas de modifier le site.` : 'Choisissez d’abord un profil dans le portail.';
+  $('siteErreur').textContent = p ? `Votre rôle (${roles.join(' · ') || 'aucun'}) ne permet pas de modifier le site.` : 'Choisissez d’abord un profil dans le portail.';
   $('blocs').innerHTML = ''; $('razZone').hidden = true;
   return false;
 }

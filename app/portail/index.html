@@ -203,15 +203,15 @@ const base=()=>({
  user:null, cur:'jd', album:'jd',
  site:{titre:'Un club pas comme les autres',intro:"Des chefs d'entreprise toulousains qui se retrouvent chaque mois pour transmettre, insérer les jeunes et faire grandir le territoire."},
  people:[
-  {id:'sd',prenom:'Sophie',nom:'Durand',mail:'sophie.durand@exemple.fr',role:'Direction',fonctions:['Directrice / directeur'],actif:true},
-  {id:'tb',prenom:'Thomas',nom:'Bernard',mail:'thomas.bernard@exemple.fr',role:'Manager',fonctions:['Coordination d’événements'],actif:true},
-  {id:'cf',prenom:'Claire',nom:'Fabre',mail:'claire.fabre@exemple.fr',role:'Comptable',fonctions:['Trésorier / trésorière'],actif:true},
-  {id:'hl',prenom:'Hugo',nom:'Lambert',mail:'hugo.lambert@exemple.fr',role:'Administrateur',fonctions:['Bénévole'],actif:true},
-  {id:'kb',prenom:'Karim',nom:'Benali',mail:'karim.benali@exemple.fr',role:'Éditeur',fonctions:['Communication'],actif:true},
-  {id:'jp',prenom:'Julie',nom:'Petit',mail:'julie.petit@exemple.fr',role:'Éditeur',fonctions:['Bénévole'],actif:true},
-  {id:'cr',prenom:'Camille',nom:'Roux',mail:'camille.roux@exemple.fr',role:'Référent',fonctions:['Référent handicap et jeunes'],actif:true},
-  {id:'ml',prenom:'Marc',nom:'Leroy',mail:'marc.leroy@exemple.fr',role:'Partenaire',fonctions:['Entreprise partenaire'],actif:true},
-  {id:'lm',prenom:'Léa',nom:'Martin',mail:'lea.martin@exemple.fr',role:'Stagiaire',fonctions:['Stagiaire'],actif:true,ref:'tb',debut:'2027-01-04',fin:'2027-04-30'}],
+  {id:'sd',prenom:'Sophie',nom:'Durand',mail:'sophie.durand@exemple.fr',roles:['Direction'],fonctions:['Directrice / directeur'],actif:true},
+  {id:'tb',prenom:'Thomas',nom:'Bernard',mail:'thomas.bernard@exemple.fr',roles:['Manager'],fonctions:['Coordination d’événements'],actif:true},
+  {id:'cf',prenom:'Claire',nom:'Fabre',mail:'claire.fabre@exemple.fr',roles:['Comptable'],fonctions:['Trésorier / trésorière'],actif:true},
+  {id:'hl',prenom:'Hugo',nom:'Lambert',mail:'hugo.lambert@exemple.fr',roles:['Administrateur'],fonctions:['Bénévole'],actif:true},
+  {id:'kb',prenom:'Karim',nom:'Benali',mail:'karim.benali@exemple.fr',roles:['Éditeur'],fonctions:['Communication'],actif:true},
+  {id:'jp',prenom:'Julie',nom:'Petit',mail:'julie.petit@exemple.fr',roles:['Éditeur'],fonctions:['Bénévole'],actif:true},
+  {id:'cr',prenom:'Camille',nom:'Roux',mail:'camille.roux@exemple.fr',roles:['Référent','Référent technique'],fonctions:['Référent handicap et jeunes'],actif:true},
+  {id:'ml',prenom:'Marc',nom:'Leroy',mail:'marc.leroy@exemple.fr',roles:['Partenaire'],fonctions:['Entreprise partenaire'],actif:true},
+  {id:'lm',prenom:'Léa',nom:'Martin',mail:'lea.martin@exemple.fr',roles:['Stagiaire'],fonctions:['Stagiaire'],actif:true,ref:'tb',debut:'2027-01-04',fin:'2027-04-30'}],
  events:[
   {id:'ag',titre:'Assemblée générale 2027',date:'2027-01-20',heure:'18 h 30',lieu:'Toulouse',desc:"Bilan de l'année et vote des orientations 2027.",pub:true},
   {id:'jd',titre:'Job dating — La Mêlée Ouverte',date:'2027-02-12',heure:'14 h – 18 h',lieu:'Maison des associations, Toulouse',desc:"Rencontres entre entreprises membres et jeunes en recherche d'apprentissage ou de stage. Entretiens de 10 minutes.",pub:true},
@@ -262,7 +262,8 @@ const base=()=>({
   {n:'Fiche d’accueil stagiaire.docx',cat:'Modèles',par:'cr',d:'2026-11-02',v:1}]
 });
 let S=base();
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.people&&s.people.every(p=>p.role&&Array.isArray(p.fonctions))&&s.membres&&s.cands&&s.news.some(n=>'att' in n))S=Object.assign(base(),s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.people&&s.people.every(p=>(p.role||Array.isArray(p.roles))&&Array.isArray(p.fonctions))&&s.membres&&s.cands&&s.news.some(n=>'att' in n))S=Object.assign(base(),s)}catch(e){}
+for(const p of S.people){if(!Array.isArray(p.roles))p.roles=p.role?[p.role]:[];delete p.role}
 const save=()=>{try{const c=JSON.parse(JSON.stringify(S));for(const k in c.photos)c.photos[k]=c.photos[k].filter(p=>!p.url);c.news.forEach(n=>{if(n.img&&n.img.startsWith('blob:'))n.img=''});localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}if(!LMO_EV.ecrire(S.events.map(versSource)))toast('Enregistrement impossible : le stockage du navigateur est indisponible.')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -282,21 +283,23 @@ const prog=ev=>{const m=S.missions.filter(x=>x.ev===ev);if(!m.length)return 0;re
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let toastT;const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',2600)};
-const ORD=['Direction','Manager','Référent','Administrateur','Comptable','Éditeur','Partenaire','Stagiaire'];
-const RANK={Direction:7,Manager:6,'Référent':5.5,Administrateur:5,Comptable:4,'Éditeur':3,Partenaire:2,Stagiaire:1};
+const ORD=['Direction','Référent technique','Manager','Référent','Administrateur','Comptable','Éditeur','Partenaire','Stagiaire'];
+const RANK={Direction:7,'Référent technique':6.5,Manager:6,'Référent':5.5,Administrateur:5,Comptable:4,'Éditeur':3,Partenaire:2,Stagiaire:1};
 const FONC=['Directrice / directeur','Coordination d’événements','Trésorier / trésorière','Communication','Bénévole','Référent handicap et jeunes','Stagiaire','Entreprise partenaire'];
-const DESC={Direction:'Voit tout, nomme tout le monde',Manager:'Tout gérer sauf valider les dépenses','Référent':'Jeunes, stagiaires et candidatures',Administrateur:'Comptes, événements et site',Comptable:'Dépenses et comptabilité (Pennylane)','Éditeur':'Événements, missions et site',Partenaire:'Ses missions, événements, photos',Stagiaire:'Accès limité à ses missions'};
-const drs=p=>p?.role?[p.role]:[];
-const best=p=>p?.role||'Lecture seule';
+const DESC={Direction:'Voit tout, nomme tout le monde','Référent technique':'Gère l’application : voit tout sauf le suivi des jeunes ; ne nomme pas et ne valide pas les dépenses',Manager:'Tout gérer sauf valider les dépenses','Référent':'Jeunes, stagiaires et candidatures',Administrateur:'Comptes, événements et site',Comptable:'Dépenses et comptabilité (Pennylane)','Éditeur':'Événements, missions et site',Partenaire:'Ses missions, événements, photos',Stagiaire:'Accès limité à ses missions'};
+const drs=p=>Array.isArray(p?.roles)?p.roles:[];
+const rs=p=>drs(p).join(' · ');
+const topR=p=>Math.max(0,...drs(p).map(r=>RANK[r]||0));
+const best=p=>rs(p)||'Lecture seule';
 const lab=p=>(p?.fonctions||[]).join(' · ');
-const myRank=()=>RANK[me()?.role]||0;
-const canName=r=>has('Direction')||(has('Référent')?r==='Stagiaire':(RANK[r]<myRank()&&r!=='Comptable'));
-const canEdit=p=>can.equipe()&&p.id!==S.user&&(has('Direction')||(has('Référent')?p.role==='Stagiaire':(RANK[p.role]<myRank()&&p.role!=='Comptable')));
-const whoNames=r=>r==='Direction'||r==='Comptable'?'la direction':r==='Manager'?'la direction':r==='Administrateur'||r==='Référent'?'la direction ou un manager':'un administrateur ou plus';
+const nomR=()=>Math.max(0,...drs(me()).filter(x=>x==='Manager'||x==='Administrateur').map(x=>RANK[x]));
+const canName=r=>has('Direction')||(has('Référent')&&r==='Stagiaire')||(RANK[r]<nomR()&&r!=='Comptable'&&r!=='Référent technique');
+const canEdit=p=>can.equipe()&&p.id!==S.user&&(has('Direction')||(has('Référent')&&drs(p).every(r=>r==='Stagiaire'))||(topR(p)<nomR()&&!drs(p).includes('Comptable')));
+const whoNames=r=>r==='Direction'||r==='Comptable'||r==='Référent technique'?'la direction':r==='Manager'?'la direction':r==='Administrateur'||r==='Référent'?'la direction ou un manager':'un administrateur ou plus';
 const me=()=>S.user&&P(S.user);
 const has=(...r)=>drs(me()).some(d=>r.includes(d));
-const lvl=()=>has('Direction','Manager','Référent','Administrateur','Éditeur','Comptable')?3:has('Partenaire','Stagiaire')?1:0;
-const can={equipe:()=>has('Direction','Manager','Administrateur','Référent'),valider:()=>has('Direction','Comptable'),site:()=>has('Direction','Manager','Référent','Administrateur','Éditeur'),events:()=>has('Direction','Manager','Référent','Administrateur','Éditeur'),stag:()=>has('Direction','Manager','Référent','Administrateur','Éditeur'),dep:()=>has('Direction','Manager','Comptable','Éditeur'),compta:()=>has('Direction','Manager','Comptable'),moder:()=>has('Direction','Manager','Référent','Administrateur','Éditeur'),adh:()=>has('Direction','Manager','Administrateur')};
+const lvl=()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur','Comptable')?3:has('Partenaire','Stagiaire')?1:0;
+const can={equipe:()=>has('Direction','Référent technique','Manager','Administrateur','Référent'),valider:()=>has('Direction','Comptable'),site:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),events:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),stag:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),dep:()=>has('Direction','Référent technique','Manager','Comptable','Éditeur'),compta:()=>has('Direction','Référent technique','Manager','Comptable'),moder:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),adh:()=>has('Direction','Référent technique','Manager','Administrateur')};
 const upcoming=()=>S.events.filter(e=>pd(e.date)>=today).sort((a,b)=>a.date<b.date?-1:1);
 
 /* ---------- site public ---------- */
@@ -321,13 +324,13 @@ const TABS=[['tableau','Accueil','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9
 function vPlus(){
  const u=me();
  return `<h1>Plus</h1><div class="card">${VIEWS.filter(v=>v[2]()&&!['tableau','evenements','photos','siteweb'].includes(v[0])).map(v=>`<a class="li" href="#gestion-${v[0]}" style="text-decoration:none;color:inherit;min-height:52px"><strong>${v[1]}</strong><span aria-hidden="true">›</span></a>`).join('')}<a class="li" href="#site" style="text-decoration:none;color:inherit;min-height:52px"><strong>Voir le site public</strong><span aria-hidden="true">↗</span></a></div>
- <div class="card"><h2>Mon profil</h2><span>${esc(u.prenom)} ${esc(u.nom)}<br>${esc(lab(u))}<br><span class="mute">Rôle : ${esc(u.role)}</span></span><button class="btn" data-logout="1">Changer de profil</button><button class="btn ghost" id="reset2">Réinitialiser la démo</button></div>`;
+ <div class="card"><h2>Mon profil</h2><span>${esc(u.prenom)} ${esc(u.nom)}<br>${esc(lab(u))}<br><span class="mute">Rôle : ${esc(rs(u))}</span></span><button class="btn" data-logout="1">Changer de profil</button><button class="btn ghost" id="reset2">Réinitialiser la démo</button></div>`;
 }
 function shell(view,body){
  const u=me();
  return `<aside class="side"><img src="${LOGO}" alt="La Mêlée Ouverte"><span style="font-size:12px;color:#C5CCE0;font-weight:600;padding:0 12px 10px">Espace de gestion</span><nav aria-label="Menu">${[...new Set(VIEWS.map(v=>v[3]))].map(g=>{const vs=VIEWS.filter(v=>v[3]===g&&v[2]());return vs.length?`<span style="display:block;font-size:11px;font-weight:700;color:#9AA4C7;padding:12px 12px 2px;letter-spacing:.04em">${g}</span>`+vs.map(v=>`<a href="#gestion-${v[0]}" class="${view===v[0]||(view==='evenement'&&v[0]==='evenements')?'on':''}">${v[1]}</a>`).join(''):''}).join('')}<a href="#site">Voir le site ↗</a></nav>
- <div class="who"><span>Connecté : <strong>${esc(u.prenom)} ${esc(u.nom)}</strong><br>Rôle : ${esc(u.role)}<br>${esc(lab(u))}</span><button class="btn sm light" data-logout="1">Changer de profil</button><button class="btn sm ghost" style="color:#fff;border-color:#6A76A8" id="reset">Réinitialiser la démo</button></div><button class="btn sm light pbtn" data-logout="1" aria-label="Changer de profil, connecté : ${esc(u.prenom)}">${esc(u.prenom)} · changer</button></aside>
- <main class="m"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px"><span>Vous êtes <strong>${esc(u.prenom)} ${esc(u.nom)}</strong> · rôle <strong>${esc(u.role)}</strong>${lab(u)?' · '+esc(lab(u)):''}</span><button class="btn sm ghost stripbtn" data-logout="1">Changer de profil</button></div>${body}<p class="demo">Prototype : données fictives, enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p></main>
+ <div class="who"><span>Connecté : <strong>${esc(u.prenom)} ${esc(u.nom)}</strong><br>Rôle : ${esc(rs(u))}<br>${esc(lab(u))}</span><button class="btn sm light" data-logout="1">Changer de profil</button><button class="btn sm ghost" style="color:#fff;border-color:#6A76A8" id="reset">Réinitialiser la démo</button></div><button class="btn sm light pbtn" data-logout="1" aria-label="Changer de profil, connecté : ${esc(u.prenom)}">${esc(u.prenom)} · changer</button></aside>
+ <main class="m"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px"><span>Vous êtes <strong>${esc(u.prenom)} ${esc(u.nom)}</strong> · rôle <strong>${esc(rs(u))}</strong>${lab(u)?' · '+esc(lab(u)):''}</span><button class="btn sm ghost stripbtn" data-logout="1">Changer de profil</button></div>${body}<p class="demo">Prototype : données fictives, enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p></main>
  <nav class="tabbar" aria-label="Navigation">${TABS.map(t=>`<a href="#gestion-${t[0]}" class="${view===t[0]||(view==='evenement'&&t[0]==='evenements')||(t[0]==='plus'&&['equipe','stagiaires','depenses'].includes(view))?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[2]}</svg>${t[1]}</a>`).join('')}</nav>`;
 }
 function vTableau(){
@@ -360,14 +363,14 @@ function vEquipe(){
  const ad=can.equipe();
  return `<header style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><h1>Équipe et comptes</h1></header>
  <div class="lock">Créer un compte ou modifier des droits est réservé à la direction, aux managers et aux administrateurs, chacun pour les rôles en dessous du sien.${ad?' Vous pouvez gérer les comptes.':' Vous êtes en lecture seule.'}</div>
- <div class="card"><h2>Membres</h2><div class="scroll"><table class="t stack"><thead><tr><th>Membre</th><th>Rôle (accès)</th><th>Fonctions</th><th>Compte</th></tr></thead><tbody>${S.people.map(p=>`<tr><td><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><div class="mute" style="font-size:13px">${esc(p.mail)}</div></td><td>${canEdit(p)?`<select data-ro="${p.id}" aria-label="Rôle de ${esc(p.prenom)}">${ORD.map(r=>`<option value="${r}" ${p.role===r?'selected':''} ${canName(r)?'':'disabled'}>${r}${canName(r)?'':' (nommé par '+whoNames(r)+')'}</option>`).join('')}</select>`:`<span class="chip perm">${esc(p.role)}</span>${p.id!==S.user&&can.equipe()?`<div class="mute" style="font-size:12px;margin-top:4px">Modifiable par ${whoNames(p.role)}</div>`:''}`}</td><td><div style="display:flex;flex-wrap:wrap;gap:6px">${p.fonctions.map(r=>`<span class="chip faire">${esc(r)}</span>`).join('')||'<span class="mute">—</span>'}</div>${S.edit===p.id?`<fieldset style="border:1px solid var(--line);border-radius:10px;margin:8px 0 0;padding:8px 12px"><legend class="mute">Fonctions de ${esc(p.prenom)}</legend>${FONC.map(r=>`<label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" data-fn="${p.id}" value="${esc(r)}" ${p.fonctions.includes(r)?'checked':''} style="width:20px;height:20px">${esc(r)}</label>`).join('')}</fieldset>`:''}${canEdit(p)?`<div><button class="btn sm ghost" data-ed="${p.id}" style="margin-top:6px">${S.edit===p.id?'Terminer':'Modifier les fonctions'}</button></div>`:''}</td><td>${p.actif?(p.invite?'<span class="chip cours">Invitation envoyée</span>':'<span class="chip fini">Actif</span>'):'<span class="chip faire">Désactivé</span>'}</td></tr>`).join('')}</tbody></table></div></div>
- ${ad?`<form class="card" id="cForm"><h2>Créer un compte</h2><p class="mute" style="margin:0">Le rôle fixe les accès (un seul par personne). Les fonctions décrivent ce que la personne fait dans l'association (plusieurs possibles). On ne peut nommer qu'à un rôle inférieur au sien : c'est toujours le N+1 qui nomme. Seule la direction nomme le comptable.</p><div class="grid2"><div class="f"><label for="cN">Nom</label><input id="cN" required></div><div class="f"><label for="cP">Prénom</label><input id="cP" required></div><div class="f"><label for="cM">Adresse mail</label><input id="cM" type="email" required></div><div class="f"><label for="cRo">Rôle (ce que la personne peut faire)</label><select id="cRo">${ORD.slice().reverse().map(r=>`<option ${r==='Éditeur'?'selected':''} ${canName(r)?'':'disabled'}>${r}${canName(r)?'':' (nommé par '+whoNames(r)+')'}</option>`).join('')}</select></div><fieldset class="f" style="grid-column:1/-1;border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:600;margin-bottom:6px">Fonctions dans l'association (plusieurs possibles)</legend><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px">${FONC.map(r=>`<label style="display:flex;gap:8px;align-items:center;min-height:40px;font-weight:400"><input type="checkbox" name="cf" value="${esc(r)}" style="width:20px;height:20px;min-height:0">${esc(r)}</label>`).join('')}</div></fieldset></div></div><div><button class="btn">Envoyer l'invitation (démo)</button></div></form>`:''}`;
+ <div class="card"><h2>Membres</h2><div class="scroll"><table class="t stack"><thead><tr><th>Membre</th><th>Rôle (accès)</th><th>Fonctions</th><th>Compte</th></tr></thead><tbody>${S.people.map(p=>`<tr><td><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><div class="mute" style="font-size:13px">${esc(p.mail)}</div></td><td><div style="display:flex;flex-wrap:wrap;gap:6px">${drs(p).map(r=>`<span class="chip perm">${esc(r)}</span>`).join('')||'<span class="mute">—</span>'}</div>${canEdit(p)&&S.edit===p.id?`<fieldset style="border:1px solid var(--line);border-radius:10px;margin:8px 0 0;padding:8px 12px"><legend class="mute">Rôles de ${esc(p.prenom)} (un ou plusieurs)</legend>${ORD.map(r=>`<label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" data-ro="${p.id}" value="${esc(r)}" ${drs(p).includes(r)?'checked':''} ${canName(r)?'':'disabled'} style="width:20px;height:20px">${esc(r)}${canName(r)?'':' (nommé par '+whoNames(r)+')'}</label>`).join('')}</fieldset>`:''}${!canEdit(p)&&p.id!==S.user&&can.equipe()?`<div class="mute" style="font-size:12px;margin-top:4px">Modifiable par ${whoNames(drs(p).slice().sort((a,b)=>(RANK[b]||0)-(RANK[a]||0))[0]||'')}</div>`:''}</td><td><div style="display:flex;flex-wrap:wrap;gap:6px">${p.fonctions.map(r=>`<span class="chip faire">${esc(r)}</span>`).join('')||'<span class="mute">—</span>'}</div>${S.edit===p.id?`<fieldset style="border:1px solid var(--line);border-radius:10px;margin:8px 0 0;padding:8px 12px"><legend class="mute">Fonctions de ${esc(p.prenom)}</legend>${FONC.map(r=>`<label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" data-fn="${p.id}" value="${esc(r)}" ${p.fonctions.includes(r)?'checked':''} style="width:20px;height:20px">${esc(r)}</label>`).join('')}</fieldset>`:''}${canEdit(p)?`<div><button class="btn sm ghost" data-ed="${p.id}" style="margin-top:6px">${S.edit===p.id?'Terminer':'Modifier les rôles et fonctions'}</button></div>`:''}</td><td>${p.actif?(p.invite?'<span class="chip cours">Invitation envoyée</span>':'<span class="chip fini">Actif</span>'):'<span class="chip faire">Désactivé</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+ ${ad&&ORD.some(canName)?`<form class="card" id="cForm"><h2>Créer un compte</h2><p class="mute" style="margin:0">Les rôles fixent les accès (un ou plusieurs par personne : les droits s'additionnent). Les fonctions décrivent ce que la personne fait dans l'association (plusieurs possibles). On ne peut nommer qu'à un rôle inférieur au sien : c'est toujours le N+1 qui nomme. Seule la direction nomme le comptable.</p><div class="grid2"><div class="f"><label for="cN">Nom</label><input id="cN" required></div><div class="f"><label for="cP">Prénom</label><input id="cP" required></div><div class="f"><label for="cM">Adresse mail</label><input id="cM" type="email" required></div><fieldset class="f" style="grid-column:1/-1;border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:600;margin-bottom:6px">Rôles (ce que la personne peut faire ; un ou plusieurs)</legend><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px">${ORD.slice().reverse().map(r=>`<label style="display:flex;gap:8px;align-items:center;min-height:40px;font-weight:400"><input type="checkbox" name="cr" value="${esc(r)}" ${r===(canName('Éditeur')?'Éditeur':ORD.slice().reverse().find(canName))?'checked':''} ${canName(r)?'':'disabled'} style="width:20px;height:20px;min-height:0">${esc(r)}${canName(r)?'':' (nommé par '+whoNames(r)+')'}</label>`).join('')}</div></fieldset><fieldset class="f" style="grid-column:1/-1;border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:600;margin-bottom:6px">Fonctions dans l'association (plusieurs possibles)</legend><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px">${FONC.map(r=>`<label style="display:flex;gap:8px;align-items:center;min-height:40px;font-weight:400"><input type="checkbox" name="cf" value="${esc(r)}" style="width:20px;height:20px;min-height:0">${esc(r)}</label>`).join('')}</div></fieldset></div></div><div><button class="btn">Envoyer l'invitation (démo)</button></div></form>`:''}`;
 }
 function vStagiaires(){
- const st=S.people.filter(p=>(p.role==='Stagiaire'||p.fonctions.includes('Stagiaire')));
+ const st=S.people.filter(p=>(drs(p).includes('Stagiaire')||p.fonctions.includes('Stagiaire')));
  return `<h1>Accueil des stagiaires</h1><p class="mute" style="margin:0">Le profil Stagiaire donne un accès limité et temporaire : tableau de bord, ses missions, événements, photos et site en lecture.</p>
- ${st.map(p=>`<div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><h2 style="font-size:22px">${esc(p.prenom)} ${esc(p.nom)}</h2><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><span class="chip perm">Profil Stagiaire</span>${p.role!=='Stagiaire'?`<span class="chip faire">Rôle : ${esc(p.role)}</span>`:''}${p.actif?'<span class="chip fini">Compte actif</span>':'<span class="chip faire">Compte désactivé</span>'}</div></div>${p.id===S.user?'':`<button class="btn ${p.actif?'red':''}" data-tog="${p.id}">${p.actif?'Désactiver le compte':'Réactiver le compte'}</button>`}</div>
- <div class="grid2"><div><span class="mute">Référent</span><br><strong>${p.ref?esc(nm(p.ref)):'À choisir'}</strong></div><div><span class="mute">Début</span><br><strong>${p.debut?fd(p.debut):'—'}</strong></div><div><span class="mute">Fin</span><br><strong>${p.fin?fd(p.fin):'—'}</strong><br><span class="mute">${p.role!=='Stagiaire'?'Fin du stage : la fonction Stagiaire est retirée, le rôle '+esc(p.role)+' reste':'Désactivation automatique'}</span></div></div>
+ ${st.map(p=>`<div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><h2 style="font-size:22px">${esc(p.prenom)} ${esc(p.nom)}</h2><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><span class="chip perm">Profil Stagiaire</span>${rs(p)!=='Stagiaire'?`<span class="chip faire">Rôle : ${esc(rs(p))}</span>`:''}${p.actif?'<span class="chip fini">Compte actif</span>':'<span class="chip faire">Compte désactivé</span>'}</div></div>${p.id===S.user?'':`<button class="btn ${p.actif?'red':''}" data-tog="${p.id}">${p.actif?'Désactiver le compte':'Réactiver le compte'}</button>`}</div>
+ <div class="grid2"><div><span class="mute">Référent</span><br><strong>${p.ref?esc(nm(p.ref)):'À choisir'}</strong></div><div><span class="mute">Début</span><br><strong>${p.debut?fd(p.debut):'—'}</strong></div><div><span class="mute">Fin</span><br><strong>${p.fin?fd(p.fin):'—'}</strong><br><span class="mute">${rs(p)!=='Stagiaire'?'Fin du stage : la fonction Stagiaire est retirée, le rôle '+esc(rs(p))+' reste':'Désactivation automatique'}</span></div></div>
  <div><strong>Missions</strong>${S.missions.filter(m=>m.qui===p.id).map(m=>`<div class="li"><span>${esc(m.titre)}<br><span class="mute">${esc(E(m.ev)?.titre)}</span></span>${chip(m.st)}</div>`).join('')||'<p class="mute">Aucune.</p>'}</div></div>`).join('')||'<p class="mute">Aucun stagiaire.</p>'}
  <p class="mute">Pour accueillir un nouveau stagiaire, créez un compte avec le rôle « Stagiaire » dans Équipe et comptes.</p>`;
 }
@@ -399,7 +402,7 @@ function vCompta(){
 
 /* ---------- nouveaux onglets ---------- */
 const isRef=()=>has('Direction','Référent')||(me()?.fonctions||[]).includes('Référent handicap et jeunes');
-const canMembres=()=>has('Direction','Manager','Comptable');
+const canMembres=()=>has('Direction','Référent technique','Manager','Comptable');
 const canRecu=()=>has('Direction','Comptable');
 const canPost=()=>lvl()>=3;
 const canDocs=()=>lvl()>=3;
@@ -445,14 +448,14 @@ function vDocs(){
  <p class="demo">Les photos restent dans « Photos et documents » ; ici, uniquement les documents de référence.</p>`;
 }
 
-const canCand=()=>has('Direction','Manager','Référent');
+const canCand=()=>has('Direction','Référent technique','Manager','Référent');
 const seeSensible=()=>has('Direction','Référent');
 const CST=['Reçue','En étude','Entretien prévu','Acceptée','Refusée'];
 const cchip=s=>`<span class="chip ${s==='Acceptée'?'fini':s==='Refusée'?'faire':s==='Reçue'?'perm':'cours'}">${s}</span>`;
 const TPL={ar:'Accusé de réception',ent:'Invitation à un entretien',ref:'Refus poli'};
 function vCand(){
  const f=S.cfilt||'Toutes';const list=S.cands.filter(c=>f==='Toutes'||c.st===f).sort((a,b)=>a.recu<b.recu?1:-1);
- const team=S.people.filter(p=>p.actif&&['Direction','Manager','Référent'].includes(p.role));
+ const team=S.people.filter(p=>p.actif&&drs(p).some(r=>['Direction','Manager','Référent'].includes(r)));
  return `<header style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><h1>Candidatures</h1><button class="btn ghost" data-fakemail="1">Simuler un mail reçu</button></header>
  <p class="mute" style="margin:0">Les candidatures du formulaire « Postuler » du site et celles reçues à candidatures@… arrivent ici. Le mail d'origine reste dans la boîte mail.</p>
  <div role="group" aria-label="Filtrer" style="display:flex;gap:8px;flex-wrap:wrap">${['Toutes',...CST].map(s=>`<button class="btn sm ${f===s?'':'ghost'}" data-cf="${s}">${s} (${s==='Toutes'?S.cands.length:S.cands.filter(c=>c.st===s).length})</button>`).join('')}</div>
@@ -479,7 +482,7 @@ function vSite(){
 const R={candidatures:vCand,membres:vMembres,agenda:vAgenda,jeunes:vJeunes,annonces:vAnnonces,documents:vDocs,compta:vCompta,plus:vPlus,tableau:vTableau,evenements:vEvenements,evenement:vEvenement,equipe:vEquipe,stagiaires:vStagiaires,photos:vPhotos,depenses:vDepenses,siteweb:vSite};
 function login(){
  return `<div class="login"><img src="${LOGO}" alt="La Mêlée Ouverte" style="width:260px;max-width:80%"><div><h1 style="font-size:30px">Espace membres</h1><p style="color:#D5DAEC;margin:8px 0 0">Choisissez un profil pour voir l'interface de chaque personne. Chaque profil a des droits différents. Pas de mot de passe dans la démo.</p></div>
- <div class="opts">${S.people.filter(p=>p.actif).map(p=>`<button class="o" data-login="${p.id}"><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><span class="mute">Rôle : ${esc(p.role)}${lab(p)?' · '+esc(lab(p)):''}</span><span style="font-size:13px;color:#4A5272">${DESC[p.role]||'Lecture seule'}</span></button>`).join('')}</div><a href="#site" style="color:#fff">← Retour au site</a></div>`;
+ <div class="opts">${S.people.filter(p=>p.actif).map(p=>`<button class="o" data-login="${p.id}"><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><span class="mute">Rôle : ${esc(rs(p))}${lab(p)?' · '+esc(lab(p)):''}</span><span style="font-size:13px;color:#4A5272">${drs(p).map(r=>DESC[r]).filter(Boolean).join(' ; ')||'Lecture seule'}</span></button>`).join('')}</div><a href="#site" style="color:#fff">← Retour au site</a></div>`;
 }
 function route(){
  const h=location.hash.slice(1);
@@ -496,7 +499,7 @@ document.addEventListener('click',e=>{
  const d=t.dataset;
  if(d.cf){S.cfilt=d.cf;rr();return}
  if(d.tpl){const [id,k]=d.tpl.split('|');const c=S.cands.find(x=>x.id===id);c.hist.unshift({d:'15 déc.',t:TPL[k]+' envoyé(e) (démo)'});if(k==='ent')c.st='Entretien prévu';if(k==='ref')c.st='Refusée';if(k==='ar'&&c.st==='Reçue')c.st='En étude';toast('Démo : mail non envoyé, ajouté à l’historique');rr();return}
- if(d.mkst){const c=S.cands.find(x=>x.id===d.mkst);const [pr,...no]=c.nom.split(' ');S.people.push({id:uid('p'),prenom:pr,nom:no.join(' '),mail:c.mail,role:'Stagiaire',fonctions:['Stagiaire'],actif:true,invite:true,ref:c.qui||S.user,debut:c.debut,fin:c.fin});c.compte=true;c.hist.unshift({d:'15 déc.',t:'Compte stagiaire créé'});toast('Compte stagiaire créé, visible dans Stagiaires');rr();return}
+ if(d.mkst){const c=S.cands.find(x=>x.id===d.mkst);const [pr,...no]=c.nom.split(' ');S.people.push({id:uid('p'),prenom:pr,nom:no.join(' '),mail:c.mail,roles:['Stagiaire'],fonctions:['Stagiaire'],actif:true,invite:true,ref:c.qui||S.user,debut:c.debut,fin:c.fin});c.compte=true;c.hist.unshift({d:'15 déc.',t:'Compte stagiaire créé'});toast('Compte stagiaire créé, visible dans Stagiaires');rr();return}
  if(d.cdel){S.cands=S.cands.filter(x=>x.id!==d.cdel);toast('Candidature supprimée');rr();return}
  if(d.fakemail){S.cands.push({id:uid('c'),nom:'Lucas Bernardin',mail:'lucas.b@exemple.fr',type:'Stage — à préciser',dates:'printemps 2027',debut:'2027-04-01',fin:'2027-06-30',src:'Mail',recu:'2026-12-15',st:'Reçue',qui:'',cv:'Lucas_CV.pdf',msg:'Bonjour, je vous écris pour une demande de stage…',amenag:'',hist:[]});S.cfilt='Toutes';toast('Nouvelle candidature reçue par mail');rr();return}
  if(d.paid){S.membres.find(x=>x.id===d.paid).st='Reçu';toast('Paiement enregistré');rr();return}
@@ -525,8 +528,9 @@ document.addEventListener('change',e=>{
  if(t.id==='sw'||t.id==='sw2'){S.user=t.value;toast('Profil : '+nm(t.value));rr();return}
  if(d.st){const m=S.missions.find(x=>x.id===d.st);m.st=t.value;toast('Statut mis à jour : '+ST[t.value]);rr()}
  if(d.as){const m=S.missions.find(x=>x.id===d.as);m.qui=t.value;toast('Mission affectée à '+nm(t.value));rr()}
+ if(d.fn&&!canEdit(P(d.fn))){rr();return}
  if(d.fn){const p=P(d.fn);p.fonctions=t.checked?[...p.fonctions,t.value]:p.fonctions.filter(r=>r!==t.value);toast('Fonctions de '+p.prenom+' mises à jour');rr()}
- if(d.ro){const p=P(d.ro);if(canName(t.value)){p.role=t.value;toast(p.prenom+' est maintenant '+t.value)}rr()}
+ if(d.ro){const p=P(d.ro);if(canEdit(p)&&canName(t.value)){const n=t.checked?[...new Set([...drs(p),t.value])]:drs(p).filter(x=>x!==t.value);if(n.length){p.roles=ORD.filter(x=>n.includes(x));toast('Rôles de '+p.prenom+' : '+rs(p))}else toast('Une personne garde au moins un rôle')}rr()}
  if(d.ds){S.dep.find(x=>x.id===d.ds).st=t.value;toast('Dépense : '+t.value);rr()}
  if(d.pub){E(d.pub).pub=t.checked;toast(t.checked?'Affiché sur le site':'Masqué du site');rr()}
  if(t.id==='pubT'){E(S.cur).pub=t.checked;toast(t.checked?'Affiché sur le site':'Masqué du site');rr()}
@@ -543,8 +547,9 @@ document.addEventListener('submit',e=>{
  if(f.id==='mbForm'){S.membres.push({id:uid('b'),ent:$('#bE').value,contact:$('#bC').value,type:$('#bT').value,mt:parseFloat($('#bM').value)||0,st:'En attente',recu:''});toast('Ajouté');rr();return}
  if(f.id==='anForm'){S.annonces.push({id:uid('a'),par:S.user,d:'2026-12-15',pin:$('#aP').checked?1:0,t:$('#aT').value});toast('Annonce publiée pour l’équipe');rr();return}
  if(f.id==='evForm'){const id=uid('e');S.events.push({id,titre:$('#eT').value,date:$('#eD').value,heure:$('#eH').value,lieu:$('#eL').value,desc:$('#eDe').value||'Présentation à compléter.',pub:$('#eP').checked});S.photos[id]=[];S.cur=id;toast('Événement créé');save();location.hash='gestion-evenement';return}
- if(f.id==='mForm'){const q=$('#mQ').value;S.missions.push({id:uid('m'),ev:S.cur,titre:$('#mT').value,role:P(q).fonctions[0]||P(q).role,qui:q,ech:$('#mE').value,st:$('#mS').value});toast('Mission ajoutée et affectée à '+nm(q));rr()}
- if(f.id==='cForm'){S.people.push({id:uid('p'),nom:$('#cN').value,prenom:$('#cP').value,mail:$('#cM').value,role:$('#cRo').value.split(' (')[0],fonctions:[...f.querySelectorAll('[name=cf]:checked')].map(x=>x.value),actif:true,invite:true});toast('Démo : invitation non envoyée, compte ajouté à la liste');rr()}
+ if(f.id==='mForm'){const q=$('#mQ').value;S.missions.push({id:uid('m'),ev:S.cur,titre:$('#mT').value,role:P(q).fonctions[0]||drs(P(q))[0]||'',qui:q,ech:$('#mE').value,st:$('#mS').value});toast('Mission ajoutée et affectée à '+nm(q));rr()}
+ if(f.id==='cForm'&&![...f.querySelectorAll('[name=cr]:checked')].some(x=>canName(x.value))){toast('Cochez au moins un rôle');return}
+ if(f.id==='cForm'){S.people.push({id:uid('p'),nom:$('#cN').value,prenom:$('#cP').value,mail:$('#cM').value,roles:[...f.querySelectorAll('[name=cr]:checked')].map(x=>x.value).filter(canName),fonctions:[...f.querySelectorAll('[name=cf]:checked')].map(x=>x.value),actif:true,invite:true});toast('Démo : invitation non envoyée, compte ajouté à la liste');rr()}
  if(f.id==='dForm'){const j=$('#dJ').files[0];S.dep.unshift({id:uid('d'),lib:$('#dL').value,mt:parseFloat($('#dM').value)||0,cat:$('#dC').value,ev:$('#dE').value,just:j?j.name:'',st:'À valider',par:S.user});toast('Dépense ajoutée, en attente de validation');rr()}
  if(f.id==='nForm'){const att=!can.site();const pub=!att&&e.submitter?.value!=='draft';const img=$('#nI').files[0];S.news.unshift({id:uid('n'),titre:$('#nT').value,txt:$('#nX').value,pub,att,par:S.user,date:'2026-12-15',img:img?URL.createObjectURL(img):''});toast(att?'Envoyée pour validation':pub?'Publiée : visible sur le site':'Brouillon enregistré');rr()}
 });
