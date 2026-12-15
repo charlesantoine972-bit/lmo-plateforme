@@ -174,7 +174,7 @@ L'accueil s'adapte au rôle : chacun voit d'abord ce qu'il a à faire ou à vivr
 ## 8. Rôles et accès
 
 ### 8.1 Principe : un niveau plus des domaines réservés
-- **Un rôle par personne.** Le rôle fixe les accès.
+- **Un ou plusieurs rôles par personne.** Les rôles fixent les accès ; les droits de tous les rôles d'une personne s'additionnent (décision du 15 décembre 2026).
 - **Des fonctions, plusieurs possibles.** Elles décrivent ce que fait la personne. **Une fonction ne donne aucun accès.**
 - **Le niveau** décide qui nomme qui : c'est toujours le N+1 qui nomme, et seule la direction nomme le comptable.
 - **Domaines réservés**, qui ne suivent pas la hiérarchie :
@@ -239,7 +239,9 @@ Le porteur du projet est lui-même référent. Il ne voulait pas de rôle admini
 ### 9.2 Recommandation
 Séparer les deux casquettes :
 - **Référent** = le métier dans l'association, avec seulement les droits de ce métier.
-- **Gestionnaire de l'application** = un accès technique, hors de l'échelle des rôles. Il est accordé par la direction, noté quelque part, et peut être retiré à la mise en service.
+- **Référent technique** (décidé le 15 décembre 2026) = le rôle de celui qui fait vivre l'application de l'intérieur. Il voit tout comme la direction, sauf le suivi des jeunes ; il ne décide pas (rôles des personnes, validation des dépenses) ; il signe un engagement de confidentialité et ses actions sont notées dans un journal. Il est donné par la direction et se cumule avec un autre rôle (exemple : Référent + Référent technique).
+- **Référent technique + Administrateur** : pour aider sur l'application et faire les ajustements (comptes, réglages) tant que les autres ne sont pas formés, la direction peut lui donner aussi le rôle Administrateur, pour ces raisons techniques et administratives. Elle peut le lui retirer ensuite.
+- Le serveur et la mise en production restent au sous-traitant informatique quand il y en aura un (aujourd'hui, c'est le porteur du projet).
 
 Sinon, le prochain référent héritera de droits dont il n'a pas besoin, ce qui pose problème dès qu'il y a de vraies données de jeunes.
 
@@ -247,7 +249,7 @@ Sinon, le prochain référent héritera de droits dont il n'a pas besoin, ce qui
 - **Option A :** garder le rôle Référent ; la fonction redevient une simple étiquette.
 - **Option B (conseillée) :** faire de « Référent handicap et jeunes » une habilitation accordée par la direction, qui s'ajoute à n'importe quel rôle (par exemple Administrateur avec l'habilitation Référent). Le rôle Référent sort alors de l'échelle.
 
-**Décision en attente.**
+**Décision en attente.** PROPOSITION (non décidée) : les rôles cumulables rendraient l'option B en grande partie inutile, puisqu'il suffit d'ajouter le rôle Référent à une personne.
 
 ### 9.3 Ce que le référent voit
 - Les fiches Jeunes et LEVEL : parcours, entreprise d'accueil, notes de suivi, prochains points
@@ -346,7 +348,7 @@ Le code de l'interface (HTML, CSS, JavaScript) pourra être réutilisé tel quel
 ### Décisions prises (15 décembre 2026)
 1. L'application est le portail de l'association, administratif et opérationnel.
 2. Rôles hiérarchiques voulus, avec des domaines réservés.
-3. Un rôle par personne ; les fonctions ne donnent aucun accès.
+3. Un ou plusieurs rôles par personne, les droits s'additionnent ; les fonctions ne donnent aucun accès.
 4. Comptabilité : direction et comptable ; manager en lecture seule, volontairement.
 5. « Manager » et « Responsable » désignent le même rôle ; le nom officiel est Manager.
 6. Une seule saisie pour les événements, avec bascule automatique vers « passé ».
@@ -355,9 +357,10 @@ Le code de l'interface (HTML, CSS, JavaScript) pourra être réutilisé tel quel
 9. La redirection vers le nouveau site se fera **après validation** par l'association.
 10. On garde tous les rôles pour l'instant, avec 4 personnes dans le prototype.
 11. Dépôt GitHub sous licence MIT.
+12. Rôle Référent technique (partie 9.2), qui peut se cumuler avec Administrateur pour les ajustements.
 
 ### Points ouverts
-- Référent : option A ou B (partie 9.2), et accès « Gestionnaire de l'application ».
+- Référent : option A ou B (partie 9.2).
 - Matrice des droits à valider (partie 8.3).
 - Hébergeur du site actuel : **à demander** (probablement par l'agence Unaniime).
 - Montant du mécénat : 2 000 € ou 1 700 € ?
