@@ -88,7 +88,17 @@ function placer(id, cote) {
   }
 }
 
+// Ouvert comme simple fichier (aperçu, double-clic) : les fenêtres resteraient blanches. On le dit au lieu d'afficher du vide.
+const sansServeur = !/^https?:$/.test(location.protocol);
+if (sansServeur) {
+  const p = document.querySelector('.aide');
+  p.textContent = 'Cette page est ouverte comme simple fichier : les fenêtres ne peuvent pas se charger. Lancez « node outils/serveur-local.js app » depuis le dossier du projet, puis ouvrez http://localhost:8765/.';
+  p.setAttribute('role', 'alert');
+  Object.assign(p.style, { background: '#151619', padding: '14px 16px', borderRadius: '10px', color: '#fff', fontSize: '15px' });
+}
+
 function ouvrir(id) {
+  if (sansServeur) { document.querySelector('.aide').focus?.(); return; }
   if (!fen[id]) {
     const a = APPS[id], f = document.createElement('section');
     f.className = 'fen'; f.setAttribute('aria-label', a.titre);
