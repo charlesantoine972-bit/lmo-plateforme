@@ -55,12 +55,11 @@ async function main() {
     await ecran('siteweb'); await photo('08-siteweb');
     await aller(BASE + '/portail/editeur-site.html', 1800); await photo('09-editeur');
     await aller(BASE + '/portail/index.html#gestion', 1200);
-    await profilDe('cr'); await ecran('tableau'); await photo('10-onglets-accueil');
+    await profilDe('cr'); await ecran('tableau'); await photo('10-menu-technique');
     await ecran('jeunes'); await photo('11-jeunes');
     await ecran('technique'); await photo('12-technique');
-    await js(`document.querySelector('[data-mdp="sd"]')?.click()`); await pause(4500);
-    await js(`[...document.querySelectorAll('.card h2')].find(h=>h.textContent==='Journal')?.scrollIntoView()`); await pause(300); await photo('13-journal');
-    await profilDe('lm'); await ecran('tableau'); await photo('14-stagiaire');
+    await ecran('assistance'); await js("const s=document.getElementById('voirQui');s.value='lm';s.dispatchEvent(new Event('change',{bubbles:true}))"); await pause(600);
+    await js("document.querySelector('[data-mdp=\"sd\"]')?.click()"); await pause(4500); await js('window.scrollTo(0,0)'); await photo('13-assistance');
     await taille(390, 844, true);
     await profilDe('cr'); await ecran('technique'); await photo('15-telephone');
     await taille(1366, 820);
