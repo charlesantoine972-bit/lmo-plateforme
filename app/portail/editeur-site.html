@@ -81,7 +81,7 @@ let modele = null;            // [{ id, nom, lie, champs: [{ cle, libelle, origi
 const ouverts = new Set();    // blocs dont les textes sont dépliés
 
 // Droits : mêmes rôles que pour l'écran « Site web » du portail (profil choisi dans le portail).
-const ROLES_SITE = ['Direction', 'Référent technique', 'Manager', 'Référent', 'Administrateur', 'Éditeur'];
+const ROLES_SITE = ['Direction', 'Directeur technique', 'Référent technique', 'Manager', 'Référent', 'Administrateur', 'Éditeur'];
 function profil() {
   try { const s = JSON.parse(localStorage.getItem('lmo-proto-v1') || 'null'); return s?.people?.find(p => p.id === s.user) || null; } catch (e) { return null; }
 }

@@ -241,6 +241,7 @@ Séparer les deux casquettes :
 - **Référent** = le métier dans l'association, avec seulement les droits de ce métier.
 - **Référent technique** (décidé le 15 décembre 2026) = le rôle de celui qui fait vivre l'application de l'intérieur. Il voit tout comme la direction, sauf le suivi des jeunes ; il ne décide pas (rôles des personnes, validation des dépenses) ; il signe un engagement de confidentialité et ses actions sont notées dans un journal. Il est donné par la direction et se cumule avec un autre rôle (exemple : Référent + Référent technique).
 - **Référent technique + Administrateur** : pour aider sur l'application et faire les ajustements (comptes, réglages) tant que les autres ne sont pas formés, la direction peut lui donner aussi le rôle Administrateur, pour ces raisons techniques et administratives. Elle peut le lui retirer ensuite.
+- **Directeur technique** (décidé le 15 décembre 2026) = une seule personne, nommée par une décision écrite du bureau, responsable de la partie technique. Il a les droits du Référent technique et il est le seul à pouvoir dépanner les comptes de la direction (accès perdu, compte bloqué). Garde-fous : l'application refuse un deuxième Directeur technique ; la direction peut toujours lui retirer ce rôle ; chaque intervention sur un compte de la direction est notée au journal, qu'il ne peut pas effacer, et la direction est prévenue par mail ; il ne modifie ni son propre rôle ni ses droits. Les Référents techniques restent sous la direction. Ce rôle remplace l'idée d'un « super-administrateur » attaché au grade, jugée trop risquée.
 - Le serveur et la mise en production restent au sous-traitant informatique quand il y en aura un (aujourd'hui, c'est le porteur du projet).
 
 Sinon, le prochain référent héritera de droits dont il n'a pas besoin, ce qui pose problème dès qu'il y a de vraies données de jeunes.
@@ -358,6 +359,7 @@ Le code de l'interface (HTML, CSS, JavaScript) pourra être réutilisé tel quel
 10. On garde tous les rôles pour l'instant, avec 4 personnes dans le prototype.
 11. Dépôt GitHub sous licence MIT.
 12. Rôle Référent technique (partie 9.2), qui peut se cumuler avec Administrateur pour les ajustements.
+13. Rôle Directeur technique (partie 9.2) : une seule personne, seule à pouvoir dépanner les comptes de la direction, sous garde-fous.
 
 ### Points ouverts
 - Référent : option A ou B (partie 9.2).

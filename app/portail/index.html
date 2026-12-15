@@ -210,7 +210,7 @@ const base=()=>({
   {id:'hl',prenom:'Hugo',nom:'Lambert',mail:'hugo.lambert@exemple.fr',roles:['Administrateur'],fonctions:['Bénévole'],actif:true},
   {id:'kb',prenom:'Karim',nom:'Benali',mail:'karim.benali@exemple.fr',roles:['Éditeur'],fonctions:['Communication'],actif:true},
   {id:'jp',prenom:'Julie',nom:'Petit',mail:'julie.petit@exemple.fr',roles:['Éditeur'],fonctions:['Bénévole'],actif:true},
-  {id:'cr',prenom:'Camille',nom:'Roux',mail:'camille.roux@exemple.fr',roles:['Référent','Référent technique'],fonctions:['Référent handicap et jeunes','Technique et informatique'],actif:true},
+  {id:'cr',prenom:'Camille',nom:'Roux',mail:'camille.roux@exemple.fr',roles:['Référent','Directeur technique'],fonctions:['Référent handicap et jeunes','Technique et informatique'],actif:true},
   {id:'ml',prenom:'Marc',nom:'Leroy',mail:'marc.leroy@exemple.fr',roles:['Partenaire'],fonctions:['Entreprise partenaire'],actif:true},
   {id:'lm',prenom:'Léa',nom:'Martin',mail:'lea.martin@exemple.fr',roles:['Stagiaire'],fonctions:['Stagiaire'],actif:true,ref:'tb',debut:'2027-01-04',fin:'2027-04-30'}],
  events:[
@@ -284,18 +284,20 @@ const prog=ev=>{const m=S.missions.filter(x=>x.ev===ev);if(!m.length)return 0;re
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let toastT;const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',2600)};
-const ORD=['Direction','Référent technique','Manager','Référent','Administrateur','Comptable','Éditeur','Partenaire','Stagiaire'];
-const RANK={Direction:7,'Référent technique':6.5,Manager:6,'Référent':5.5,Administrateur:5,Comptable:4,'Éditeur':3,Partenaire:2,Stagiaire:1};
+const ORD=['Direction','Directeur technique','Référent technique','Manager','Référent','Administrateur','Comptable','Éditeur','Partenaire','Stagiaire'];
+const RANK={Direction:7,'Directeur technique':6.8,'Référent technique':6.5,Manager:6,'Référent':5.5,Administrateur:5,Comptable:4,'Éditeur':3,Partenaire:2,Stagiaire:1};
 // Même ordre que les rôles (du plus haut niveau au plus bas), pour lire les deux listes de la même façon.
 const FONC=['Directrice / directeur','Technique et informatique','Coordination d’événements','Référent handicap et jeunes','Trésorier / trésorière','Communication','Bénévole','Entreprise partenaire','Stagiaire'];
-const DESC={Direction:'Voit tout, nomme tout le monde','Référent technique':'Gère l’application : voit tout sauf le suivi des jeunes ; ne nomme pas et ne valide pas les dépenses',Manager:'Tout gérer sauf valider les dépenses','Référent':'Jeunes, stagiaires et candidatures',Administrateur:'Comptes, événements et site',Comptable:'Dépenses et comptabilité (Pennylane)','Éditeur':'Événements, missions et site',Partenaire:'Ses missions, événements, photos',Stagiaire:'Accès limité à ses missions'};
+const DESC={Direction:'Voit tout, nomme tout le monde','Directeur technique':'Une seule personne, nommée par le bureau : responsable de la technique ; seul à pouvoir dépanner les comptes de la direction (journal, direction prévenue) ; la direction peut lui retirer ce rôle','Référent technique':'Gère l’application : voit tout sauf le suivi des jeunes ; ne nomme pas et ne valide pas les dépenses',Manager:'Tout gérer sauf valider les dépenses','Référent':'Jeunes, stagiaires et candidatures',Administrateur:'Comptes, événements et site',Comptable:'Dépenses et comptabilité (Pennylane)','Éditeur':'Événements, missions et site',Partenaire:'Ses missions, événements, photos',Stagiaire:'Accès limité à ses missions'};
 const drs=p=>Array.isArray(p?.roles)?p.roles:[];
 const rs=p=>drs(p).join(' · ');
 const topR=p=>Math.max(0,...drs(p).map(r=>RANK[r]||0));
 const best=p=>rs(p)||'Lecture seule';
 const lab=p=>(p?.fonctions||[]).join(' · ');
 // Référent technique : agit sur les comptes (activer, invitations, mot de passe), jamais sur la direction ni sur lui-même.
-const canTech=p=>!!p.id&&has('Référent technique')&&p.id!==S.user&&!drs(p).includes('Direction');
+const estDT=()=>drs(me()).includes('Directeur technique');
+const canTech=p=>!!p.id&&has('Référent technique')&&p.id!==S.user&&(estDT()||!drs(p).some(x=>x==='Direction'||x==='Directeur technique'));
+const prevenir=p=>{if(drs(p).includes('Direction')){jn('Direction prévenue par mail : intervention sur le compte de '+nm(p.id));return ' — la direction est prévenue par mail (démo)'}return ''};
 const peutTog=p=>p.id!==S.user&&(canEdit(p)||canTech(p)||(can.stag()&&drs(p).every(r=>r==='Stagiaire')));
 // Journal des actions sur les comptes et l'application (100 dernières).
 const jn=x=>{(S.journal=S.journal||[]).unshift({d:new Date().toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),qui:S.user,t:x});S.journal.length=Math.min(S.journal.length,100)};
@@ -306,11 +308,11 @@ const espDe=v=>Object.keys(ESP).find(k=>ESP[k].includes(v))||'accueil';
 const dansEsp=(id,view)=>!deuxPostes()||ESP[espDe(view)].includes(id);
 const navEsp=(view,cls)=>`<nav class="${cls}" aria-label="Espaces">${[['accueil','Accueil','tableau'],['jeunes','Jeunes et handicap','jeunes'],['technique','Technique','technique']].map(([k,l,v])=>`<a href="#gestion-${v}" ${espDe(view)===k?'aria-current="true"':''}>${l}</a>`).join('')}</nav>`;
 const nomR=()=>Math.max(0,...drs(me()).filter(x=>x==='Manager'||x==='Administrateur').map(x=>RANK[x]));
-const canName=r=>has('Direction')||(has('Référent')&&r==='Stagiaire')||(RANK[r]<nomR()&&r!=='Comptable'&&r!=='Référent technique');
+const canName=r=>has('Direction')||(has('Référent')&&r==='Stagiaire')||(RANK[r]<nomR()&&r!=='Comptable'&&r!=='Référent technique'&&r!=='Directeur technique');
 const canEdit=p=>can.equipe()&&p.id!==S.user&&(has('Direction')||(has('Référent')&&drs(p).every(r=>r==='Stagiaire'))||(topR(p)<nomR()&&!drs(p).includes('Comptable')));
-const whoNames=r=>r==='Direction'||r==='Comptable'||r==='Référent technique'?'la direction':r==='Manager'?'la direction':r==='Administrateur'||r==='Référent'?'la direction ou un manager':'un administrateur ou plus';
+const whoNames=r=>r==='Direction'||r==='Comptable'||r==='Référent technique'||r==='Directeur technique'?'la direction':r==='Manager'?'la direction':r==='Administrateur'||r==='Référent'?'la direction ou un manager':'un administrateur ou plus';
 const me=()=>S.user&&P(S.user);
-const has=(...r)=>drs(me()).some(d=>r.includes(d));
+const has=(...r)=>{const m=drs(me());return m.some(d=>r.includes(d))||(m.includes('Directeur technique')&&r.includes('Référent technique'))};
 const lvl=()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur','Comptable')?3:has('Partenaire','Stagiaire')?1:0;
 const can={equipe:()=>has('Direction','Référent technique','Manager','Administrateur','Référent'),valider:()=>has('Direction','Comptable'),site:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),events:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),stag:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),dep:()=>has('Direction','Référent technique','Manager','Comptable','Éditeur'),compta:()=>has('Direction','Référent technique','Manager','Comptable'),moder:()=>has('Direction','Référent technique','Manager','Référent','Administrateur','Éditeur'),adh:()=>has('Direction','Référent technique','Manager','Administrateur')};
 const upcoming=()=>S.events.filter(e=>pd(e.date)>=today).sort((a,b)=>a.date<b.date?-1:1);
@@ -542,10 +544,10 @@ document.addEventListener('click',e=>{
  if(d.ev){S.cur=d.ev;save();return}
  if(d.delm){S.missions=S.missions.filter(m=>m.id!==d.delm);toast('Mission retirée');rr()}
  if(d.inv||d.mdp||d.tog){const k=d.inv?'inv':d.mdp?'mdp':'tog';focusApres=`[data-${k}="${CSS.escape(d[k])}"]`}
- if(d.inv){if(canTech(P(d.inv))){jn('Invitation renvoyée à '+nm(d.inv));toast('Démo : invitation renvoyée (rien n’est envoyé)')}rr();return}
- if(d.mdp){if(canTech(P(d.mdp))){jn('Lien de mot de passe envoyé à '+nm(d.mdp));toast('Démo : lien de mot de passe envoyé (rien n’est envoyé)')}rr();return}
+ if(d.inv){if(canTech(P(d.inv))){jn('Invitation renvoyée à '+nm(d.inv));toast('Démo : invitation renvoyée (rien n’est envoyé)'+prevenir(P(d.inv)))}rr();return}
+ if(d.mdp){if(canTech(P(d.mdp))){jn('Lien de mot de passe envoyé à '+nm(d.mdp));toast('Démo : lien de mot de passe envoyé (rien n’est envoyé)'+prevenir(P(d.mdp)))}rr();return}
  if(d.tog&&!peutTog(P(d.tog))){rr();return}
- if(d.tog){const p=P(d.tog);p.actif=!p.actif;jn((p.actif?'Compte réactivé : ':'Compte désactivé : ')+nm(p.id));toast(p.actif?'Compte réactivé':'Compte désactivé : la personne ne peut plus se connecter');rr()}
+ if(d.tog){const p=P(d.tog);p.actif=!p.actif;jn((p.actif?'Compte réactivé : ':'Compte désactivé : ')+nm(p.id));toast((p.actif?'Compte réactivé':'Compte désactivé : la personne ne peut plus se connecter')+prevenir(p));rr()}
  if(d.al){S.album=d.al;rr()}
  if(d.np){const x=S.news.find(n=>n.id===d.np);x.pub=x.att?true:!x.pub;x.att=false;toast(x.pub?'Publiée sur le site':'Retirée du site');rr()}
  if(d.nd){S.news=S.news.filter(n=>n.id!==d.nd);toast('Actualité supprimée');rr()}
@@ -560,7 +562,8 @@ document.addEventListener('change',e=>{
  if(d.as){const m=S.missions.find(x=>x.id===d.as);m.qui=t.value;toast('Mission affectée à '+nm(t.value));rr()}
  if(d.fn&&!canEdit(P(d.fn))){rr();return}
  if(d.fn){const p=P(d.fn);p.fonctions=t.checked?[...p.fonctions,t.value]:p.fonctions.filter(r=>r!==t.value);toast('Fonctions de '+p.prenom+' mises à jour');rr()}
- if(d.ro){const p=P(d.ro);if(canEdit(p)&&canName(t.value)){const n=t.checked?[...new Set([...drs(p),t.value])]:drs(p).filter(x=>x!==t.value);if(n.length){p.roles=ORD.filter(x=>n.includes(x));jn('Rôles de '+nm(p.id)+' : '+rs(p));toast('Rôles de '+p.prenom+' : '+rs(p))}else toast('Une personne garde au moins un rôle')}rr()}
+ if(d.ro){const p=P(d.ro);if(t.checked&&t.value==='Directeur technique'&&S.people.some(x=>x.id!==p.id&&drs(x).includes('Directeur technique'))){toast('Il ne peut y avoir qu’un seul Directeur technique : retirez-le d’abord à '+nm(S.people.find(x=>x.id!==p.id&&drs(x).includes('Directeur technique')).id));rr();return}
+ if(canEdit(p)&&canName(t.value)){const n=t.checked?[...new Set([...drs(p),t.value])]:drs(p).filter(x=>x!==t.value);if(n.length){p.roles=ORD.filter(x=>n.includes(x));jn('Rôles de '+nm(p.id)+' : '+rs(p));toast('Rôles de '+p.prenom+' : '+rs(p))}else toast('Une personne garde au moins un rôle')}rr()}
  if(d.ds){S.dep.find(x=>x.id===d.ds).st=t.value;toast('Dépense : '+t.value);rr()}
  if(d.pub){E(d.pub).pub=t.checked;toast(t.checked?'Affiché sur le site':'Masqué du site');rr()}
  if(t.id==='pubT'){E(S.cur).pub=t.checked;toast(t.checked?'Affiché sur le site':'Masqué du site');rr()}
@@ -579,7 +582,7 @@ document.addEventListener('submit',e=>{
  if(f.id==='evForm'){const id=uid('e');S.events.push({id,titre:$('#eT').value,date:$('#eD').value,heure:$('#eH').value,lieu:$('#eL').value,desc:$('#eDe').value||'Présentation à compléter.',pub:$('#eP').checked});S.photos[id]=[];S.cur=id;toast('Événement créé');save();location.hash='gestion-evenement';return}
  if(f.id==='mForm'){const q=$('#mQ').value;S.missions.push({id:uid('m'),ev:S.cur,titre:$('#mT').value,role:P(q).fonctions[0]||drs(P(q))[0]||'',qui:q,ech:$('#mE').value,st:$('#mS').value});toast('Mission ajoutée et affectée à '+nm(q));rr()}
  if(f.id==='cForm'&&![...f.querySelectorAll('[name=cr]:checked')].some(x=>canName(x.value))){toast('Cochez au moins un rôle');return}
- if(f.id==='cForm'){jn('Compte créé : '+$('#cP').value+' '+$('#cN').value);S.people.push({id:uid('p'),nom:$('#cN').value,prenom:$('#cP').value,mail:$('#cM').value,roles:[...f.querySelectorAll('[name=cr]:checked')].map(x=>x.value).filter(canName),fonctions:[...f.querySelectorAll('[name=cf]:checked')].map(x=>x.value),actif:true,invite:true});toast('Démo : invitation non envoyée, compte ajouté à la liste');rr()}
+ if(f.id==='cForm'){jn('Compte créé : '+$('#cP').value+' '+$('#cN').value);S.people.push({id:uid('p'),nom:$('#cN').value,prenom:$('#cP').value,mail:$('#cM').value,roles:[...f.querySelectorAll('[name=cr]:checked')].map(x=>x.value).filter(canName).filter(x=>x!=='Directeur technique'||!S.people.some(q=>drs(q).includes('Directeur technique'))),fonctions:[...f.querySelectorAll('[name=cf]:checked')].map(x=>x.value),actif:true,invite:true});toast('Démo : invitation non envoyée, compte ajouté à la liste');rr()}
  if(f.id==='dForm'){const j=$('#dJ').files[0];S.dep.unshift({id:uid('d'),lib:$('#dL').value,mt:parseFloat($('#dM').value)||0,cat:$('#dC').value,ev:$('#dE').value,just:j?j.name:'',st:'À valider',par:S.user});toast('Dépense ajoutée, en attente de validation');rr()}
  if(f.id==='nForm'){const att=!can.site();const pub=!att&&e.submitter?.value!=='draft';const img=$('#nI').files[0];S.news.unshift({id:uid('n'),titre:$('#nT').value,txt:$('#nX').value,pub,att,par:S.user,date:'2026-12-15',img:img?URL.createObjectURL(img):''});toast(att?'Envoyée pour validation':pub?'Publiée : visible sur le site':'Brouillon enregistré');rr()}
 });
