@@ -186,7 +186,8 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .login button.o:hover{outline:3px solid #8FAAFF}
 @media(min-width:701px) and (max-width:1100px){.side{flex:0 0 220px}.side img{max-width:170px}main.m{padding:22px}}
 .tabbar{display:none}.pbtn{display:none}
-@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td[style*=right]{text-align:left!important}main.m{padding:18px}.side{flex:1 1 100%;flex-direction:row;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:4}.side img{max-width:150px;margin:0}.side nav,.side .who{display:none}.pbtn{display:inline-flex!important;margin-left:auto}.stripbtn{display:none}.side>span{display:none}main.m{padding-bottom:96px}.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:10px}.tabbar a.on{color:var(--acc2);background:var(--soft)}.tabbar svg{width:22px;height:22px}.qa{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.qa .btn{padding:0 8px;font-size:14px}}
+.esp{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin:6px 0 10px;background:var(--navy2);border-radius:10px}.side .esp a{flex:1 1 auto;justify-content:center;font-size:14px;padding:0 10px}.side .esp a[aria-current]{background:#fff;color:var(--navy);font-weight:600}.esp-m{display:none}
+@media(max-width:700px){.esp-m{display:flex;background:var(--soft);margin:0}.esp-m a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}.esp-m a[aria-current]{background:light-dark(var(--acc),#fff);color:light-dark(#fff,var(--navy))}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td[style*=right]{text-align:left!important}main.m{padding:18px}.side{flex:1 1 100%;flex-direction:row;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:4}.side img{max-width:150px;margin:0}.side nav,.side .who{display:none}.pbtn{display:inline-flex!important;margin-left:auto}.stripbtn{display:none}.side>span{display:none}main.m{padding-bottom:96px}.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:10px}.tabbar a.on{color:var(--acc2);background:var(--soft)}.tabbar svg{width:22px;height:22px}.qa{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.qa .btn{padding:0 8px;font-size:14px}}
 </style>
 
 <div id="app"></div>
@@ -209,7 +210,7 @@ const base=()=>({
   {id:'hl',prenom:'Hugo',nom:'Lambert',mail:'hugo.lambert@exemple.fr',roles:['Administrateur'],fonctions:['Bénévole'],actif:true},
   {id:'kb',prenom:'Karim',nom:'Benali',mail:'karim.benali@exemple.fr',roles:['Éditeur'],fonctions:['Communication'],actif:true},
   {id:'jp',prenom:'Julie',nom:'Petit',mail:'julie.petit@exemple.fr',roles:['Éditeur'],fonctions:['Bénévole'],actif:true},
-  {id:'cr',prenom:'Camille',nom:'Roux',mail:'camille.roux@exemple.fr',roles:['Référent','Référent technique'],fonctions:['Référent handicap et jeunes'],actif:true},
+  {id:'cr',prenom:'Camille',nom:'Roux',mail:'camille.roux@exemple.fr',roles:['Référent','Référent technique'],fonctions:['Référent handicap et jeunes','Technique et informatique'],actif:true},
   {id:'ml',prenom:'Marc',nom:'Leroy',mail:'marc.leroy@exemple.fr',roles:['Partenaire'],fonctions:['Entreprise partenaire'],actif:true},
   {id:'lm',prenom:'Léa',nom:'Martin',mail:'lea.martin@exemple.fr',roles:['Stagiaire'],fonctions:['Stagiaire'],actif:true,ref:'tb',debut:'2027-01-04',fin:'2027-04-30'}],
  events:[
@@ -241,7 +242,7 @@ const base=()=>({
   {id:'c1',nom:'Inès Lopez',mail:'ines.lopez@exemple.fr',type:'Stage — communication',dates:'févr. à juin 2027',debut:'2027-02-01',fin:'2027-06-30',src:'Formulaire du site',recu:'2026-12-14',st:'Reçue',qui:'',cv:'CV_Ines_Lopez.pdf',msg:'Étudiante en BUT information-communication, je souhaite rejoindre votre équipe pour la préparation du job dating.',amenag:'',hist:[]},
   {id:'c2',nom:'Théo Garcia',mail:'theo.garcia@exemple.fr',type:'Alternance — gestion',dates:'sept. 2027, 2 ans',debut:'2027-09-01',fin:'2029-08-31',src:'Mail',recu:'2026-12-11',st:'En étude',qui:'cr',cv:'CV-Theo-Garcia.pdf',msg:'Candidature spontanée reçue par mail.',amenag:'Bureau accessible en fauteuil',hist:[{d:'12 déc.',t:'Accusé de réception envoyé'}]},
   {id:'c3',nom:'Manon Petitjean',mail:'manon.p@exemple.fr',type:'Stage — événementiel',dates:'janv. à mars 2027',debut:'2027-01-11',fin:'2027-03-31',src:'Formulaire du site',recu:'2026-12-02',st:'Entretien prévu',qui:'tb',cv:'Manon_CV.pdf',msg:'',amenag:'',hist:[{d:'3 déc.',t:'Accusé de réception envoyé'},{d:'9 déc.',t:'Invitation à un entretien envoyée'}]}],
- mois:'2026-12', docCat:'Modèles',
+ mois:'2026-12', docCat:'Modèles', journal:[],
  membres:[
   {id:'b1',ent:'Atelier Garonne',contact:'Paul Mercier',type:'Membre bienfaiteur',mt:2000,st:'Reçu',recu:'2 déc. 2026'},
   {id:'b2',ent:'Imprimerie des Carmes',contact:'Inès Vidal',type:'Membre',mt:600,st:'Reçu',recu:''},
@@ -286,13 +287,24 @@ let toastT;const toast=t=>{const el=$('#toast');el.textContent=t;el.style.displa
 const ORD=['Direction','Référent technique','Manager','Référent','Administrateur','Comptable','Éditeur','Partenaire','Stagiaire'];
 const RANK={Direction:7,'Référent technique':6.5,Manager:6,'Référent':5.5,Administrateur:5,Comptable:4,'Éditeur':3,Partenaire:2,Stagiaire:1};
 // Même ordre que les rôles (du plus haut niveau au plus bas), pour lire les deux listes de la même façon.
-const FONC=['Directrice / directeur','Coordination d’événements','Référent handicap et jeunes','Trésorier / trésorière','Communication','Bénévole','Entreprise partenaire','Stagiaire'];
+const FONC=['Directrice / directeur','Technique et informatique','Coordination d’événements','Référent handicap et jeunes','Trésorier / trésorière','Communication','Bénévole','Entreprise partenaire','Stagiaire'];
 const DESC={Direction:'Voit tout, nomme tout le monde','Référent technique':'Gère l’application : voit tout sauf le suivi des jeunes ; ne nomme pas et ne valide pas les dépenses',Manager:'Tout gérer sauf valider les dépenses','Référent':'Jeunes, stagiaires et candidatures',Administrateur:'Comptes, événements et site',Comptable:'Dépenses et comptabilité (Pennylane)','Éditeur':'Événements, missions et site',Partenaire:'Ses missions, événements, photos',Stagiaire:'Accès limité à ses missions'};
 const drs=p=>Array.isArray(p?.roles)?p.roles:[];
 const rs=p=>drs(p).join(' · ');
 const topR=p=>Math.max(0,...drs(p).map(r=>RANK[r]||0));
 const best=p=>rs(p)||'Lecture seule';
 const lab=p=>(p?.fonctions||[]).join(' · ');
+// Référent technique : agit sur les comptes (activer, invitations, mot de passe), jamais sur la direction ni sur lui-même.
+const canTech=p=>!!p.id&&has('Référent technique')&&p.id!==S.user&&!drs(p).includes('Direction');
+const peutTog=p=>p.id!==S.user&&(canEdit(p)||canTech(p)||(can.stag()&&drs(p).every(r=>r==='Stagiaire')));
+// Journal des actions sur les comptes et l'application (100 dernières).
+const jn=x=>{(S.journal=S.journal||[]).unshift({d:new Date().toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),qui:S.user,t:x});S.journal.length=Math.min(S.journal.length,100)};
+// Deux postes de référent (jeunes et handicap + technique) : le menu se range en trois espaces.
+const ESP={accueil:['tableau','agenda','annonces','evenements','evenement','photos','plus'],jeunes:['jeunes','stagiaires','candidatures'],technique:['technique','equipe','siteweb','documents','depenses','compta','membres']};
+const deuxPostes=()=>has('Référent')&&has('Référent technique');
+const espDe=v=>Object.keys(ESP).find(k=>ESP[k].includes(v))||'accueil';
+const dansEsp=(id,view)=>!deuxPostes()||ESP[espDe(view)].includes(id);
+const navEsp=(view,cls)=>`<nav class="${cls}" aria-label="Espaces">${[['accueil','Accueil','tableau'],['jeunes','Jeunes et handicap','jeunes'],['technique','Technique','technique']].map(([k,l,v])=>`<a href="#gestion-${v}" ${espDe(view)===k?'aria-current="true"':''}>${l}</a>`).join('')}</nav>`;
 const nomR=()=>Math.max(0,...drs(me()).filter(x=>x==='Manager'||x==='Administrateur').map(x=>RANK[x]));
 const canName=r=>has('Direction')||(has('Référent')&&r==='Stagiaire')||(RANK[r]<nomR()&&r!=='Comptable'&&r!=='Référent technique');
 const canEdit=p=>can.equipe()&&p.id!==S.user&&(has('Direction')||(has('Référent')&&drs(p).every(r=>r==='Stagiaire'))||(topR(p)<nomR()&&!drs(p).includes('Comptable')));
@@ -320,7 +332,7 @@ $('#candForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#kC')
 $('#joinForm').addEventListener('submit',e=>{e.preventDefault();S.demandes.unshift({nom:$('#jNom').value,ent:$('#jEnt').value,mail:$('#jMail').value,msg:$('#jMsg').value,date:'2026-12-15'});save();e.target.reset();$('#joinOk').textContent="Démo : rien n'a été envoyé. La demande apparaît dans l'espace membres, sur le tableau de bord de l'administratrice."});
 
 /* ---------- espace de gestion ---------- */
-const VIEWS=[['tableau','Tableau de bord',()=>true,'Au quotidien'],['agenda','Agenda',()=>true,'Au quotidien'],['annonces','Annonces',()=>true,'Au quotidien'],['evenements','Événements',()=>true,'Au quotidien'],['photos','Photos',()=>true,'Au quotidien'],['equipe','Équipe et comptes',()=>lvl()>=3,'Équipe'],['stagiaires','Stagiaires',()=>can.stag(),'Équipe'],['candidatures','Candidatures',()=>canCand(),'Équipe'],['jeunes','Jeunes et LEVEL',()=>isRef(),'Équipe'],['depenses','Dépenses',()=>can.dep(),'Finances'],['compta','Comptabilité',()=>can.compta(),'Finances'],['membres','Membres et dons',()=>canMembres(),'Finances'],['siteweb','Site web',()=>true,'Communication'],['documents','Documents officiels',()=>canDocs(),'Communication']];
+const VIEWS=[['tableau','Tableau de bord',()=>true,'Au quotidien'],['agenda','Agenda',()=>true,'Au quotidien'],['annonces','Annonces',()=>true,'Au quotidien'],['evenements','Événements',()=>true,'Au quotidien'],['photos','Photos',()=>true,'Au quotidien'],['equipe','Équipe et comptes',()=>lvl()>=3,'Équipe'],['stagiaires','Stagiaires',()=>can.stag(),'Équipe'],['candidatures','Candidatures',()=>canCand(),'Équipe'],['jeunes','Jeunes et LEVEL',()=>isRef(),'Équipe'],['depenses','Dépenses',()=>can.dep(),'Finances'],['compta','Comptabilité',()=>can.compta(),'Finances'],['membres','Membres et dons',()=>canMembres(),'Finances'],['siteweb','Site web',()=>true,'Communication'],['documents','Documents officiels',()=>canDocs(),'Communication'],['technique','Technique',()=>has('Référent technique'),'Technique']];
 const TABS=[['tableau','Accueil','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['evenements','Événements','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'],['photos','Photos','<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l2-2h4l2 2"/>'],['siteweb','Site web','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'],['plus','Plus','<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
 function vPlus(){
  const u=me();
@@ -329,10 +341,10 @@ function vPlus(){
 }
 function shell(view,body){
  const u=me();
- return `<aside class="side"><img src="${LOGO}" alt="La Mêlée Ouverte"><span style="font-size:12px;color:#C5CCE0;font-weight:600;padding:0 12px 10px">Espace de gestion</span><nav aria-label="Menu">${[...new Set(VIEWS.map(v=>v[3]))].map(g=>{const vs=VIEWS.filter(v=>v[3]===g&&v[2]());return vs.length?`<span style="display:block;font-size:11px;font-weight:700;color:#9AA4C7;padding:12px 12px 2px;letter-spacing:.04em">${g}</span>`+vs.map(v=>`<a href="#gestion-${v[0]}" class="${view===v[0]||(view==='evenement'&&v[0]==='evenements')?'on':''}">${v[1]}</a>`).join(''):''}).join('')}<a href="#site">Voir le site ↗</a></nav>
+ return `<aside class="side"><img src="${LOGO}" alt="La Mêlée Ouverte"><span style="font-size:12px;color:#C5CCE0;font-weight:600;padding:0 12px 10px">Espace de gestion</span>${deuxPostes()?navEsp(view,'esp'):''}<nav aria-label="Menu">${[...new Set(VIEWS.map(v=>v[3]))].map(g=>{const vs=VIEWS.filter(v=>v[3]===g&&v[2]()&&dansEsp(v[0],view));return vs.length?`<span style="display:block;font-size:11px;font-weight:700;color:#9AA4C7;padding:12px 12px 2px;letter-spacing:.04em">${g}</span>`+vs.map(v=>`<a href="#gestion-${v[0]}" class="${view===v[0]||(view==='evenement'&&v[0]==='evenements')?'on':''}">${v[1]}</a>`).join(''):''}).join('')}<a href="#site">Voir le site ↗</a></nav>
  <div class="who"><span>Connecté : <strong>${esc(u.prenom)} ${esc(u.nom)}</strong><br>Rôle : ${esc(rs(u))}<br>${esc(lab(u))}</span><button class="btn sm light" data-logout="1">Changer de profil</button><button class="btn sm ghost" style="color:#fff;border-color:#6A76A8" id="reset">Réinitialiser la démo</button></div><button class="btn sm light pbtn" data-logout="1" aria-label="Changer de profil, connecté : ${esc(u.prenom)}">${esc(u.prenom)} · changer</button></aside>
- <main class="m"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px"><span>Vous êtes <strong>${esc(u.prenom)} ${esc(u.nom)}</strong> · rôle <strong>${esc(rs(u))}</strong>${lab(u)?' · '+esc(lab(u)):''}</span><button class="btn sm ghost stripbtn" data-logout="1">Changer de profil</button></div>${body}<p class="demo">Prototype : données fictives, enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p></main>
- <nav class="tabbar" aria-label="Navigation">${TABS.map(t=>`<a href="#gestion-${t[0]}" class="${view===t[0]||(view==='evenement'&&t[0]==='evenements')||(t[0]==='plus'&&['equipe','stagiaires','depenses'].includes(view))?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[2]}</svg>${t[1]}</a>`).join('')}</nav>`;
+ <main class="m">${deuxPostes()?navEsp(view,'esp esp-m'):''}<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px"><span>Vous êtes <strong>${esc(u.prenom)} ${esc(u.nom)}</strong> · rôle <strong>${esc(rs(u))}</strong>${lab(u)?' · '+esc(lab(u)):''}</span><button class="btn sm ghost stripbtn" data-logout="1">Changer de profil</button></div>${body}<p class="demo">Prototype : données fictives, enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p></main>
+ <nav class="tabbar" aria-label="Navigation">${TABS.map(t=>`<a href="#gestion-${t[0]}" class="${view===t[0]||(view==='evenement'&&t[0]==='evenements')||(t[0]==='plus'&&['equipe','stagiaires','depenses','technique'].includes(view))?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[2]}</svg>${t[1]}</a>`).join('')}</nav>`;
 }
 function vTableau(){
  const u=me();const mine=S.missions.filter(m=>m.qui===u.id);
@@ -370,7 +382,7 @@ function vEquipe(){
 function vStagiaires(){
  const st=S.people.filter(p=>(drs(p).includes('Stagiaire')||p.fonctions.includes('Stagiaire')));
  return `<h1>Accueil des stagiaires</h1><p class="mute" style="margin:0">Le profil Stagiaire donne un accès limité et temporaire : tableau de bord, ses missions, événements, photos et site en lecture.</p>
- ${st.map(p=>`<div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><h2 style="font-size:22px">${esc(p.prenom)} ${esc(p.nom)}</h2><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><span class="chip perm">Profil Stagiaire</span>${rs(p)!=='Stagiaire'?`<span class="chip faire">Rôle : ${esc(rs(p))}</span>`:''}${p.actif?'<span class="chip fini">Compte actif</span>':'<span class="chip faire">Compte désactivé</span>'}</div></div>${p.id===S.user?'':`<button class="btn ${p.actif?'red':''}" data-tog="${p.id}">${p.actif?'Désactiver le compte':'Réactiver le compte'}</button>`}</div>
+ ${st.map(p=>`<div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><h2 style="font-size:22px">${esc(p.prenom)} ${esc(p.nom)}</h2><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><span class="chip perm">Profil Stagiaire</span>${rs(p)!=='Stagiaire'?`<span class="chip faire">Rôle : ${esc(rs(p))}</span>`:''}${p.actif?'<span class="chip fini">Compte actif</span>':'<span class="chip faire">Compte désactivé</span>'}</div></div>${!peutTog(p)?'':`<button class="btn ${p.actif?'red':''}" data-tog="${p.id}">${p.actif?'Désactiver le compte':'Réactiver le compte'}</button>`}</div>
  <div class="grid2"><div><span class="mute">Référent</span><br><strong>${p.ref?esc(nm(p.ref)):'À choisir'}</strong></div><div><span class="mute">Début</span><br><strong>${p.debut?fd(p.debut):'—'}</strong></div><div><span class="mute">Fin</span><br><strong>${p.fin?fd(p.fin):'—'}</strong><br><span class="mute">${rs(p)!=='Stagiaire'?'Fin du stage : la fonction Stagiaire est retirée, le rôle '+esc(rs(p))+' reste':'Désactivation automatique'}</span></div></div>
  <div><strong>Missions</strong>${S.missions.filter(m=>m.qui===p.id).map(m=>`<div class="li"><span>${esc(m.titre)}<br><span class="mute">${esc(E(m.ev)?.titre)}</span></span>${chip(m.st)}</div>`).join('')||'<p class="mute">Aucune.</p>'}</div></div>`).join('')||'<p class="mute">Aucun stagiaire.</p>'}
  <p class="mute">Pour accueillir un nouveau stagiaire, créez un compte avec le rôle « Stagiaire » dans Équipe et comptes.</p>`;
@@ -469,6 +481,18 @@ function vCand(){
  <p class="demo">Candidatures fictives. Les réponses ne sont pas envoyées. Une candidature non retenue est à supprimer passé le délai de conservation fixé par l'association (à caler sur les recommandations de la CNIL).</p>`;
 }
 
+function vTechnique(){
+ const etat=p=>p.actif?(p.invite?'Invitation envoyée':'Actif'):'Désactivé';
+ const DCATS=['Fournitures','Communication','Restauration','Matériel','Déplacement'],DOCS=['Statuts et règlement','Assemblées générales','Modèles','Partenariats'];
+ const liste=(titre,l)=>`<div><h3 style="font-size:16px">${titre}</h3><ul role="list" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none">${l.map(x=>`<li class="chip faire">${esc(x)}</li>`).join('')}</ul></div>`;
+ return `<header style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><h1>Technique</h1></header>
+ <p class="mute" style="margin:0">Faire vivre l'application : comptes, réglages, site et journal. Les rôles des personnes et la validation des dépenses restent à la direction.</p>
+ <div class="card"><h2>Comptes</h2>${S.people.map(p=>`<div class="li"><span><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><br><span class="mute">${esc(rs(p))} · ${etat(p)}</span></span><span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${canTech(p)?`<button class="btn sm ghost" data-tog="${p.id}" aria-label="${p.actif?'Désactiver':'Réactiver'} le compte de ${esc(p.prenom)} ${esc(p.nom)}">${p.actif?'Désactiver':'Réactiver'}</button>${p.invite?`<button class="btn sm ghost" data-inv="${p.id}" aria-label="Renvoyer l'invitation à ${esc(p.prenom)} ${esc(p.nom)}">Renvoyer l'invitation</button>`:''}<button class="btn sm ghost" data-mdp="${p.id}" aria-label="Envoyer un lien de mot de passe à ${esc(p.prenom)} ${esc(p.nom)}">Lien de mot de passe</button>`:`<span class="mute">${p.id===S.user?'Votre compte':'Géré par la direction'}</span>`}</span></div>`).join('')}</div>
+ <div class="card"><h2>Réglages</h2><p class="mute" style="margin:0">Les listes utilisées dans l'application. Leur modification sera la prochaine étape.</p>${liste('Fonctions',FONC)}${liste('Catégories de dépenses',DCATS)}${liste('Types de documents officiels',DOCS)}${liste('Modèles de mails (candidatures)',Object.values(TPL))}</div>
+ <div class="card"><h2>Site</h2><p style="margin:0">Ordre, visibilité et textes des blocs de la page d'accueil du site actuel.</p><div><a class="btn" href="editeur-site.html">Ouvrir l'éditeur de la page d'accueil</a></div></div>
+ <div class="card"><h2>Journal</h2>${(S.journal||[]).length?(S.journal||[]).slice(0,30).map(j=>`<div class="li"><span>${esc(j.t)}<br><span class="mute">${esc(j.d)} · ${esc(nm(j.qui))}</span></span></div>`).join(''):'<p class="mute" style="margin:0">Aucune action pour l’instant : les changements de comptes et de rôles s’inscrivent ici.</p>'}</div>
+ <div class="card"><h2>Démonstration</h2><p style="margin:0">Remet toutes les données de la démonstration à leur état de départ.</p><div><button class="btn ghost" id="reset3">Réinitialiser la démo</button></div></div>`;
+}
 function vSite(){
  const ed=can.site();const dis=ed?'':'disabled';
  return `<header style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><h1>Site web</h1><a class="btn ghost" href="#site">Voir le site ↗</a></header>
@@ -480,7 +504,7 @@ function vSite(){
  <div class="card"><h2>Actualités</h2>${S.news.map(x=>`<div class="li"><span><strong>${esc(x.titre)}</strong><br><span class="mute">${fd(x.date)} · ${x.att?'À valider, proposée par '+esc(nm(x.par)):x.pub?'Publiée':'Brouillon'}</span></span><span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${ed?`<button class="btn sm ${x.pub?'ghost':''}" data-np="${x.id}">${x.att?'Valider et publier':x.pub?'Retirer du site':'Publier'}</button><button class="btn sm ghost" data-nd="${x.id}">${x.att?'Refuser':'Supprimer'}</button>`:''}</span></div>`).join('')}</div>
  ${ed||has('Partenaire','Stagiaire')?`<form class="card" id="nForm"><h2>${ed?'Nouvelle actualité':'Proposer une actualité'}</h2><div class="f"><label for="nT">Titre</label><input id="nT" required></div><div class="f"><label for="nX">Texte</label><textarea id="nX" rows="3" required></textarea></div><div class="f"><label for="nI">Photo (facultatif)</label><input id="nI" type="file" accept="image/*"></div><div style="display:flex;gap:10px;flex-wrap:wrap">${ed?'<button class="btn" value="pub">Publier sur le site</button><button class="btn ghost" value="draft">Enregistrer en brouillon</button>':'<button class="btn" value="prop">Envoyer pour validation</button>'}</div></form>`:''}`;
 }
-const R={candidatures:vCand,membres:vMembres,agenda:vAgenda,jeunes:vJeunes,annonces:vAnnonces,documents:vDocs,compta:vCompta,plus:vPlus,tableau:vTableau,evenements:vEvenements,evenement:vEvenement,equipe:vEquipe,stagiaires:vStagiaires,photos:vPhotos,depenses:vDepenses,siteweb:vSite};
+const R={candidatures:vCand,membres:vMembres,agenda:vAgenda,jeunes:vJeunes,annonces:vAnnonces,documents:vDocs,compta:vCompta,plus:vPlus,tableau:vTableau,evenements:vEvenements,evenement:vEvenement,equipe:vEquipe,stagiaires:vStagiaires,photos:vPhotos,depenses:vDepenses,siteweb:vSite,technique:vTechnique};
 function login(){
  return `<div class="login"><img src="${LOGO}" alt="La Mêlée Ouverte" style="width:260px;max-width:80%"><div><h1 style="font-size:30px">Espace membres</h1><p style="color:#D5DAEC;margin:8px 0 0">Choisissez un profil pour voir l'interface de chaque personne. Chaque profil a des droits différents. Pas de mot de passe dans la démo.</p></div>
  <div class="opts">${S.people.filter(p=>p.actif).map(p=>`<button class="o" data-login="${p.id}"><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><span class="mute">Rôle : ${esc(rs(p))}${lab(p)?' · '+esc(lab(p)):''}</span><span style="font-size:13px;color:#4A5272">${drs(p).map(r=>DESC[r]).filter(Boolean).join(' ; ')||'Lecture seule'}</span></button>`).join('')}</div><a href="#site" style="color:#fff">← Retour au site</a></div>`;
@@ -494,9 +518,10 @@ function route(){
  const def=VIEWS.find(x=>x[0]===v);if(!R[v]||(def&&!def[2]())){v='tableau'}
  app.innerHTML=shell(v,R[v]());window.scrollTo(0,0);
 }
-const rr=()=>{save();route()};
+let focusApres=null;
+const rr=()=>{save();route();if(focusApres){document.querySelector(focusApres)?.focus();focusApres=null}};
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-login],[data-logout],[data-cf],[data-tpl],[data-mkst],[data-cdel],[data-fakemail],[data-paid],[data-recu],[data-mo],[data-gcal],[data-and],[data-ed],[data-pl],[data-sync],[data-vp],[data-rp],[data-ev],[data-delm],[data-tog],[data-al],[data-np],[data-nd],#toCom,#reset,#reset2,#sSave');if(!t)return;
+ const t=e.target.closest('[data-login],[data-logout],[data-cf],[data-tpl],[data-mkst],[data-cdel],[data-fakemail],[data-paid],[data-recu],[data-mo],[data-gcal],[data-and],[data-ed],[data-pl],[data-sync],[data-vp],[data-rp],[data-ev],[data-delm],[data-tog],[data-al],[data-np],[data-nd],#toCom,#reset,#reset2,#reset3,#sSave,[data-inv],[data-mdp]');if(!t)return;
  const d=t.dataset;
  if(d.cf){S.cfilt=d.cf;rr();return}
  if(d.tpl){const [id,k]=d.tpl.split('|');const c=S.cands.find(x=>x.id===id);c.hist.unshift({d:'15 déc.',t:TPL[k]+' envoyé(e) (démo)'});if(k==='ent')c.st='Entretien prévu';if(k==='ref')c.st='Refusée';if(k==='ar'&&c.st==='Reçue')c.st='En étude';toast('Démo : mail non envoyé, ajouté à l’historique');rr();return}
@@ -516,12 +541,16 @@ document.addEventListener('click',e=>{
  if(d.login){S.user=d.login;S.cur=S.cur||'jd';save();location.hash='gestion-tableau';route();return}
  if(d.ev){S.cur=d.ev;save();return}
  if(d.delm){S.missions=S.missions.filter(m=>m.id!==d.delm);toast('Mission retirée');rr()}
- if(d.tog){const p=P(d.tog);p.actif=!p.actif;toast(p.actif?'Compte réactivé':'Compte désactivé : la personne ne peut plus se connecter');rr()}
+ if(d.inv||d.mdp||d.tog){const k=d.inv?'inv':d.mdp?'mdp':'tog';focusApres=`[data-${k}="${CSS.escape(d[k])}"]`}
+ if(d.inv){if(canTech(P(d.inv))){jn('Invitation renvoyée à '+nm(d.inv));toast('Démo : invitation renvoyée (rien n’est envoyé)')}rr();return}
+ if(d.mdp){if(canTech(P(d.mdp))){jn('Lien de mot de passe envoyé à '+nm(d.mdp));toast('Démo : lien de mot de passe envoyé (rien n’est envoyé)')}rr();return}
+ if(d.tog&&!peutTog(P(d.tog))){rr();return}
+ if(d.tog){const p=P(d.tog);p.actif=!p.actif;jn((p.actif?'Compte réactivé : ':'Compte désactivé : ')+nm(p.id));toast(p.actif?'Compte réactivé':'Compte désactivé : la personne ne peut plus se connecter');rr()}
  if(d.al){S.album=d.al;rr()}
  if(d.np){const x=S.news.find(n=>n.id===d.np);x.pub=x.att?true:!x.pub;x.att=false;toast(x.pub?'Publiée sur le site':'Retirée du site');rr()}
  if(d.nd){S.news=S.news.filter(n=>n.id!==d.nd);toast('Actualité supprimée');rr()}
  if(t.id==='toCom'){const ph=S.photos[S.album]||[];ph.forEach(p=>{if(p.s){p.com=true;p.s=false}});toast('Photos envoyées à la communication');rr()}
- if(t.id==='reset'||t.id==='reset2'){const u=S.user;S=base();S.user=u;LMO_EV.reinitialiser();depuisSource();toast('Démo réinitialisée');rr()}
+ if(t.id==='reset'||t.id==='reset2'||t.id==='reset3'){const u=S.user;S=base();S.user=u;LMO_EV.reinitialiser();depuisSource();toast('Démo réinitialisée');rr()}
  if(t.id==='sSave'){S.site.titre=$('#sT').value.trim()||S.site.titre;S.site.intro=$('#sI').value.trim();toast('Enregistré : le site est à jour');rr()}
 });
 document.addEventListener('change',e=>{
@@ -531,7 +560,7 @@ document.addEventListener('change',e=>{
  if(d.as){const m=S.missions.find(x=>x.id===d.as);m.qui=t.value;toast('Mission affectée à '+nm(t.value));rr()}
  if(d.fn&&!canEdit(P(d.fn))){rr();return}
  if(d.fn){const p=P(d.fn);p.fonctions=t.checked?[...p.fonctions,t.value]:p.fonctions.filter(r=>r!==t.value);toast('Fonctions de '+p.prenom+' mises à jour');rr()}
- if(d.ro){const p=P(d.ro);if(canEdit(p)&&canName(t.value)){const n=t.checked?[...new Set([...drs(p),t.value])]:drs(p).filter(x=>x!==t.value);if(n.length){p.roles=ORD.filter(x=>n.includes(x));toast('Rôles de '+p.prenom+' : '+rs(p))}else toast('Une personne garde au moins un rôle')}rr()}
+ if(d.ro){const p=P(d.ro);if(canEdit(p)&&canName(t.value)){const n=t.checked?[...new Set([...drs(p),t.value])]:drs(p).filter(x=>x!==t.value);if(n.length){p.roles=ORD.filter(x=>n.includes(x));jn('Rôles de '+nm(p.id)+' : '+rs(p));toast('Rôles de '+p.prenom+' : '+rs(p))}else toast('Une personne garde au moins un rôle')}rr()}
  if(d.ds){S.dep.find(x=>x.id===d.ds).st=t.value;toast('Dépense : '+t.value);rr()}
  if(d.pub){E(d.pub).pub=t.checked;toast(t.checked?'Affiché sur le site':'Masqué du site');rr()}
  if(t.id==='pubT'){E(S.cur).pub=t.checked;toast(t.checked?'Affiché sur le site':'Masqué du site');rr()}
@@ -550,11 +579,11 @@ document.addEventListener('submit',e=>{
  if(f.id==='evForm'){const id=uid('e');S.events.push({id,titre:$('#eT').value,date:$('#eD').value,heure:$('#eH').value,lieu:$('#eL').value,desc:$('#eDe').value||'Présentation à compléter.',pub:$('#eP').checked});S.photos[id]=[];S.cur=id;toast('Événement créé');save();location.hash='gestion-evenement';return}
  if(f.id==='mForm'){const q=$('#mQ').value;S.missions.push({id:uid('m'),ev:S.cur,titre:$('#mT').value,role:P(q).fonctions[0]||drs(P(q))[0]||'',qui:q,ech:$('#mE').value,st:$('#mS').value});toast('Mission ajoutée et affectée à '+nm(q));rr()}
  if(f.id==='cForm'&&![...f.querySelectorAll('[name=cr]:checked')].some(x=>canName(x.value))){toast('Cochez au moins un rôle');return}
- if(f.id==='cForm'){S.people.push({id:uid('p'),nom:$('#cN').value,prenom:$('#cP').value,mail:$('#cM').value,roles:[...f.querySelectorAll('[name=cr]:checked')].map(x=>x.value).filter(canName),fonctions:[...f.querySelectorAll('[name=cf]:checked')].map(x=>x.value),actif:true,invite:true});toast('Démo : invitation non envoyée, compte ajouté à la liste');rr()}
+ if(f.id==='cForm'){jn('Compte créé : '+$('#cP').value+' '+$('#cN').value);S.people.push({id:uid('p'),nom:$('#cN').value,prenom:$('#cP').value,mail:$('#cM').value,roles:[...f.querySelectorAll('[name=cr]:checked')].map(x=>x.value).filter(canName),fonctions:[...f.querySelectorAll('[name=cf]:checked')].map(x=>x.value),actif:true,invite:true});toast('Démo : invitation non envoyée, compte ajouté à la liste');rr()}
  if(f.id==='dForm'){const j=$('#dJ').files[0];S.dep.unshift({id:uid('d'),lib:$('#dL').value,mt:parseFloat($('#dM').value)||0,cat:$('#dC').value,ev:$('#dE').value,just:j?j.name:'',st:'À valider',par:S.user});toast('Dépense ajoutée, en attente de validation');rr()}
  if(f.id==='nForm'){const att=!can.site();const pub=!att&&e.submitter?.value!=='draft';const img=$('#nI').files[0];S.news.unshift({id:uid('n'),titre:$('#nT').value,txt:$('#nX').value,pub,att,par:S.user,date:'2026-12-15',img:img?URL.createObjectURL(img):''});toast(att?'Envoyée pour validation':pub?'Publiée : visible sur le site':'Brouillon enregistré');rr()}
 });
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{route();const h=document.querySelector('#app h1');if(h&&location.hash.startsWith('#gestion-')){h.tabIndex=-1;h.focus({preventScroll:true})}});
 LMO_EV.ecouter(()=>{depuisSource();route()});
 route();
 }
