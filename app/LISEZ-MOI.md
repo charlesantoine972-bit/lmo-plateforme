@@ -4,10 +4,22 @@ Tout ce que l'on voit : le bureau de présentation, le site public et le portail
 
 | Dossier ou fichier | Rôle |
 |---|---|
-| `index.html` | **Bureau de présentation** (à venir) : deux icônes, « Site web » (globe www) et « Portail La Mêlée Ouverte » (logo LMO). Chaque icône ouvre sa propre fenêtre. |
+| `index.html` | **Bureau de présentation** : deux icônes, « Site web » (globe www) et « Portail La Mêlée Ouverte » (logo LMO). Chaque icône ouvre sa propre fenêtre. |
 | `site/` | Le **site public** : accueil, le club, événements, actualités, nous rejoindre, stages, contact. |
 | `portail/` | Le **portail** connecté : accueil selon le rôle, événements, missions, photos, équipe, finances, etc. |
 | `commun/` | Ce qui sert aux deux : styles de la charte, données de démonstration (4 personnes inventées), matrice des droits. |
 | `assets/` | Logo, icônes, images. Le logo et les contenus restent la propriété de l'association (voir `README.md` à la racine). |
 
 Règle : une information est saisie **une seule fois** (dans le portail) et le site la lit ; le site ne garde jamais sa propre copie des événements.
+
+## Lancer la démonstration
+
+Depuis la racine du dépôt (Node.js suffit, rien à installer) :
+
+```
+node outils/serveur-local.js app
+```
+
+Puis ouvrir http://localhost:8765/ dans le navigateur, et cliquer sur « Côte à côte ». Les données de la démonstration restent dans le navigateur ; le bouton « Remettre les données de départ » du portail les efface.
+
+**Lecture / écriture** : `commun/evenements.js` est la seule source des événements. Le portail l'écrit, le site la lit (encart « Notre prochain événement » et liste « Nos événements ») et se redessine dès qu'elle change. Plus tard, ce même fichier parlera au serveur, sans changer les pages.

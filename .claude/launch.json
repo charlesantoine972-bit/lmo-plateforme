@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo-lmo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["outils/serveur-local.js", "app"],
+      "port": 8765
+    }
+  ]
+}

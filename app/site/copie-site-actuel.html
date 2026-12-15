@@ -70,7 +70,7 @@ header{position:sticky;top:0;z-index:20;display:flex;background:var(--n);color:#
   data-src="https://www.youtube.com/embed/x-KBjPKW0vs?mute=1&amp;loop=1&amp;playlist=x-KBjPKW0vs&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1"></iframe>
  <button type="button" class="vid" id="vbtn" disabled>Mettre la vidéo en pause</button>
  <div class="w" style="width:100%"><h1>Un club pas comme les autres</h1></div>
- <div class="nextev"><span>Notre Prochain Événement</span><strong>Jeudi 19 Novembre</strong></div>
+ <div class="nextev" id="nextev" aria-live="polite" aria-atomic="true"><span>Notre Prochain Événement</span><strong id="nextevDate">Jeudi 19 Novembre</strong></div>
 </section>
 
 <style>
@@ -119,7 +119,7 @@ header{position:sticky;top:0;z-index:20;display:flex;background:var(--n);color:#
 <section class="evs" id="evenements"><div class="w">
  <span class="lab">La Mêlée Ouverte</span><h2>Nos événements</h2>
  <div class="car"><button class="arr l" data-dir="-1" aria-label="Précédent">‹</button><div class="track" id="evTrack"></div><button class="arr r" data-dir="1" aria-label="Suivant">›</button></div>
- <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="dots" id="evDots" aria-hidden="true"></div>
  <div style="text-align:center"><a class="pill" href="#">Découvrir tous les projets</a></div>
 </div></section>
 
@@ -178,11 +178,19 @@ details p{margin:0;padding:0 14px 12px;font-size:13px}
  <div style="background:#fff;color:#333;font-size:12px"><div class="w" style="display:flex;flex-wrap:wrap;gap:16px;padding:12px 20px"><span>© Copyright 2026 La Mêlée Ouverte</span><span>Site réalisé par Unaniime</span><span style="margin-left:auto">Politique de confidentialité</span><span>Mentions légales</span></div></div>
 </footer>
 
+<script src="../commun/evenements.js"></script>
 <script>
 {
-const EV=[['La rentrée économique de La Mêlée Ouverte','24 septembre 2026','Ça y est, c’est la rentrée à La Mêlée Ouverte !…'],['La Mêlée Au Green','17 juin 2026','Rendez-vous sur le green pour la dernière soirée de la saison ……'],['Le flair des décideurs','21 mai 2026','Une soirée originale aux côtés du club ABCD pour suivre son flair….'],['Au Cœur De L’Olympe','16 avril 2026','Une soirée inspirée des dieux de l’Olympe pour partager un moment convivial….'],['Soirée Meta Business','19 mars 2026','Une soirée conviviale chez Optique Pérignon ou vous avez pu immortaliser le moment avec le photobooth…'],['Soirée chez BMW Motorrad','19 février 2026','2ᵉ édition de nos soirées chez nos partenaires… et quelle soirée….']];
 const AR=['L’assemblée Générale de La Mêlée Ouverte','Le zoom des partenaires : Cédric Soulette','La Mêlée Ouverte dans le Gers','La rentrée économique de La Mêlée Ouverte','La Mêlée Ouverte se mobilise au féminin'];
-document.getElementById('evTrack').innerHTML=EV.map(e=>`<article class="card"><div class="ph">Photo</div><div class="b"><h3>${e[0]}</h3><span class="small"><strong>Date :</strong> ${e[1]}</span><p class="small" style="margin:0">${e[2]}</p><a class="pill" href="#">Voir l'événement</a></div></article>`).join('');
+// Blocs liés aux événements : lus dans la source commune (écrite par le portail), redessinés dès qu'elle change.
+const E=window.LMO_EV;
+function blocsEvenements(){
+ const l=E.publies(),p=E.prochain(),x=E.esc;
+ document.getElementById('nextevDate').textContent=p?(E.statut(p)==='aujourdhui'?'Aujourd’hui : '+p.titre:E.dateEncart(p.date)):'Bientôt annoncé';
+ document.getElementById('evTrack').innerHTML=l.map(e=>`<article class="card"><div class="ph">Photo</div><div class="b"><h3>${x(e.titre)}</h3><span class="small"><strong>Date :</strong> ${x(E.dateLongue(e.date))} · ${E.LIBELLE[E.statut(e)]}</span><p class="small" style="margin:0">${x(e.resume)}</p><a class="pill" href="#">Voir l'événement</a></div></article>`).join('');
+ document.getElementById('evDots').innerHTML=l.map(()=>'<i></i>').join('');
+}
+blocsEvenements();E.ecouter(blocsEvenements);
 document.getElementById('arTrack').innerHTML=AR.map(a=>`<article class="card"><div class="ph" style="height:160px;margin:0;border-radius:0">Photo</div><div class="b"><h3>${a}</h3><a class="pill" href="#">Lire l'article</a></div></article>`).join('');
 document.querySelectorAll('.arr').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('.track');t.scrollBy({left:+b.dataset.dir*t.clientWidth/1.5,behavior:'smooth'})}));
 // Vidéo de fond : lecture automatique sauf si la personne a demandé moins d'animations ; bouton pause / lecture (WCAG 2.2.2).
