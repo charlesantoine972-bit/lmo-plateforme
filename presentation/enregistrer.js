@@ -10,7 +10,7 @@ const RACINE = path.resolve(__dirname, '..');
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 const PORT_WEB = 8766, PORT_CDP = 9334;
 const pause = ms => new Promise(r => setTimeout(r, ms));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'text/javascript' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
 
 async function main() {
   if (!EDGE) throw new Error('Microsoft Edge introuvable');

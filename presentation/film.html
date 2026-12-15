@@ -16,7 +16,7 @@ const C = { noir: '#151619', bleu: '#2A41EA', nuit: '#002060', gris: '#3C455E', 
 const c = document.getElementById('c'), x = c.getContext('2d');
 const img = {};
 const SOURCES = {
-  logo: '../app/assets/logo-lmo-blanc.png', symbole: '../app/assets/symbole-lmo-blanc.png',
+  logo: '../app/assets/logo-lmo-blanc.svg', symbole: '../app/assets/symbole-lmo-blanc.svg',
   site: '../docs/guide/img/02-site.png', tableau: '../docs/guide/img/04-tableau.png',
   evenements: '../docs/guide/img/05-evenements.png', jeunes: '../docs/guide/img/11-jeunes.png',
   technique: '../docs/guide/img/13-assistance.png', telephone: '../docs/guide/img/15-telephone.png',
@@ -40,11 +40,11 @@ function imageCadree(i, X, Y, w, h, r = 18, zoom = 1, filtre = 'none', alpha = 1
   x.save(); x.globalAlpha = alpha * 0.35; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.roundRect(X, Y, w, h, r); x.stroke(); x.restore();
 }
 function logo(cx, cy, largeur, alpha = 1) {
-  const i = img.logo, h = largeur * i.height / i.width;
+  const i = img.logo, h = largeur * 448.4 / 2608.56; // proportions du logo officiel (SVG)
   x.save(); x.globalAlpha = alpha; x.drawImage(i, cx - largeur / 2, cy - h / 2, largeur, h); x.restore();
 }
 function symbole(cx, cy, taille, alpha = 1, revele = 1) {
-  const i = img.symbole, h = taille * i.height / i.width;
+  const i = img.symbole, h = taille; // symbole officiel carré (SVG)
   x.save(); x.globalAlpha = alpha; x.beginPath(); x.rect(cx - taille / 2, cy - h / 2, taille * revele, h); x.clip();
   x.drawImage(i, cx - taille / 2, cy - h / 2, taille, h); x.restore();
 }
