@@ -187,8 +187,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 @media(min-width:701px) and (max-width:1100px){.side{flex:0 0 220px}.side img{max-width:170px}main.m{padding:22px}}
 .tabbar{display:none}.pbtn{display:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.navsep{display:block;height:1px;background:#3A4884;margin:10px 12px}.side a.navspace{font-weight:600}.side a.retour{color:#fff;font-weight:600}.espace-titre{display:block;font-size:20px;font-weight:600;color:#fff;padding:14px 12px 6px}
-.esp{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin:6px 0 10px;background:var(--navy2);border-radius:10px}.side .esp a{flex:1 1 auto;justify-content:center;font-size:14px;padding:0 10px}.side .esp a[aria-current]{background:#fff;color:var(--navy);font-weight:600}.esp-m{display:none}
-@media(max-width:700px){.esp-m{display:flex;background:var(--soft);margin:0}.esp-m a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}.esp-m a[aria-current]{background:light-dark(var(--acc),#fff);color:light-dark(#fff,var(--navy))}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td[style*=right]{text-align:left!important}main.m{padding:18px}.side{flex:1 1 100%;flex-direction:row;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:4}.side img{max-width:150px;margin:0}.side nav,.side .who{display:none}.pbtn{display:inline-flex!important;margin-left:auto}.stripbtn{display:none}.side>span{display:none}main.m{padding-bottom:96px}.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:10px}.tabbar a.on{color:var(--acc2);background:var(--soft)}.tabbar svg{width:22px;height:22px}.qa{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.qa .btn{padding:0 8px;font-size:14px}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td[style*=right]{text-align:left!important}main.m{padding:18px}.side{flex:1 1 100%;flex-direction:row;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:4}.side img{max-width:150px;margin:0}.side nav,.side .who{display:none}.pbtn{display:inline-flex!important;margin-left:auto}.stripbtn{display:none}.side>span{display:none}main.m{padding-bottom:96px}.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:10px}.tabbar a.on{color:var(--acc2);background:var(--soft)}.tabbar svg{width:22px;height:22px}.qa{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.qa .btn{padding:0 8px;font-size:14px}}
 </style>
 
 <div id="app"></div>
@@ -266,7 +265,7 @@ const base=()=>({
 let S=base();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.people&&s.people.every(p=>(p.role||Array.isArray(p.roles))&&Array.isArray(p.fonctions))&&s.membres&&s.cands&&s.news.some(n=>'att' in n))S=Object.assign(base(),s)}catch(e){}
 for(const p of S.people){if(!Array.isArray(p.roles))p.roles=p.role?[p.role]:[];delete p.role}
-const save=()=>{try{const c=JSON.parse(JSON.stringify(S));for(const k in c.photos)c.photos[k]=c.photos[k].filter(p=>!p.url);c.news.forEach(n=>{if(n.img&&n.img.startsWith('blob:'))n.img=''});localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}if(!LMO_EV.ecrire(S.events.map(versSource)))toast('Enregistrement impossible : le stockage du navigateur est indisponible.')};
+const save=()=>{try{const c=JSON.parse(JSON.stringify(S));delete c.voir;for(const k in c.photos)c.photos[k]=c.photos[k].filter(p=>!p.url);c.news.forEach(n=>{if(n.img&&n.img.startsWith('blob:'))n.img=''});localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}if(!LMO_EV.ecrire(S.events.map(versSource)))toast('Enregistrement impossible : le stockage du navigateur est indisponible.')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -302,13 +301,7 @@ const prevenir=p=>{if(drs(p).includes('Direction')){jn('Direction prévenue par 
 const peutTog=p=>p.id!==S.user&&(canEdit(p)||(canTech(p)&&(!drs(p).includes('Direction')||!p.actif))||(can.stag()&&drs(p).every(r=>r==='Stagiaire')));
 // Journal des actions sur les comptes et l'application (100 dernières).
 const jn=x=>{(S.journal=S.journal||[]).unshift({d:new Date().toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),qui:S.user,t:x});S.journal.length=Math.min(S.journal.length,100)};
-// Deux postes de référent (jeunes et handicap + technique) : le menu se range en trois espaces.
-const ESP={accueil:['tableau','agenda','annonces','evenements','evenement','photos','plus'],jeunes:['jeunes','stagiaires','candidatures'],technique:['technique','equipe','siteweb','documents','depenses','compta','membres']};
 const dansTech=v=>['technique','assistance','journal','reglages'].includes(v);
-const deuxPostes=()=>has('Référent')&&has('Référent technique');
-const espDe=v=>Object.keys(ESP).find(k=>ESP[k].includes(v))||'accueil';
-const dansEsp=(id,view)=>!deuxPostes()||ESP[espDe(view)].includes(id);
-const navEsp=(view,cls)=>`<nav class="${cls}" aria-label="Espaces">${[['accueil','Accueil','tableau'],['jeunes','Jeunes et handicap','jeunes'],['technique','Technique','technique']].map(([k,l,v])=>`<a href="#gestion-${v}" ${espDe(view)===k?'aria-current="true"':''}>${l}</a>`).join('')}</nav>`;
 const nomR=()=>Math.max(0,...drs(me()).filter(x=>x==='Manager'||x==='Administrateur').map(x=>RANK[x]));
 const canName=r=>has('Direction')||(has('Référent')&&r==='Stagiaire')||(RANK[r]<nomR()&&r!=='Comptable'&&r!=='Référent technique'&&r!=='Directeur technique');
 const canEdit=p=>can.equipe()&&p.id!==S.user&&(has('Direction')||(has('Référent')&&drs(p).every(r=>r==='Stagiaire'))||(topR(p)<nomR()&&!drs(p).includes('Comptable')));
@@ -500,7 +493,7 @@ function vTechnique(){
 function vAssistance(){
  const v=S.voir&&P(S.voir).id?P(S.voir):null;
  let apercu='';
- if(v){const moi=S.user;S.user=v.id;const vs=VIEWS.filter(x=>x[2]());S.user=moi;
+ if(v&&v.id!==S.user){const moi=S.user;let vs;S.user=v.id;try{vs=VIEWS.filter(x=>x[2]())}finally{S.user=moi}
   apercu=`<div class="card"><h2>Ce que voit ${esc(v.prenom)} ${esc(v.nom)}</h2><p class="mute" style="margin:0">${esc(rs(v))} · aperçu en lecture seule de son menu</p>${[...new Set(vs.map(x=>x[3]))].map(g=>`<div><h3 style="font-size:15px;margin:6px 0 4px">${esc(g)}</h3><ul role="list" style="display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none">${vs.filter(x=>x[3]===g).map(x=>`<li class="chip fini">${esc(x[1])}</li>`).join('')}</ul></div>`).join('')}</div>`}
  return `<header><span class="mute">Technique</span><h1>Assistance et dépannage</h1></header>
  <p class="mute" style="margin:0">Pour aider une personne bloquée ou qui ne trouve pas une fonction : voyez ce qu’elle voit, puis dépannez son compte.</p>
@@ -517,7 +510,7 @@ function vReglages(){
  const liste=(titre,l)=>`<div><h3 style="font-size:16px">${titre}</h3><ul role="list" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none">${l.map(x=>`<li class="chip faire">${esc(x)}</li>`).join('')}</ul></div>`;
  return `<header><span class="mute">Technique</span><h1>Réglages</h1></header>
  <p class="mute" style="margin:0">Les listes utilisées dans l’application. Leur modification sera la prochaine étape.</p>
- <div class="card"><h2>Réglages</h2><p class="mute" style="margin:0">Les listes utilisées dans l'application. Leur modification sera la prochaine étape.</p>${liste('Fonctions',FONC)}${liste('Catégories de dépenses',DCATS)}${liste('Types de documents officiels',DOCS)}${liste('Modèles de mails (candidatures)',Object.values(TPL))}</div>`;
+ <div class="card"><h2>Réglages</h2>${liste('Fonctions',FONC)}${liste('Catégories de dépenses',DCATS)}${liste('Types de documents officiels',DOCS)}${liste('Modèles de mails (candidatures)',Object.values(TPL))}</div>`;
 }
 function vSite(){
  const ed=can.site();const dis=ed?'':'disabled';
@@ -586,7 +579,7 @@ document.addEventListener('change',e=>{
  if(d.as){const m=S.missions.find(x=>x.id===d.as);m.qui=t.value;toast('Mission affectée à '+nm(t.value));rr()}
  if(d.fn&&!canEdit(P(d.fn))){rr();return}
  if(d.fn){const p=P(d.fn);p.fonctions=t.checked?[...p.fonctions,t.value]:p.fonctions.filter(r=>r!==t.value);toast('Fonctions de '+p.prenom+' mises à jour');rr()}
- if(d.voir){S.voir=t.value||null;if(S.voir&&has('Référent technique'))jn('Affichage consulté : ce que voit '+nm(S.voir));rr();return}
+ if(d.voir!==undefined&&t.id==='voirQui'){S.voir=t.value||null;if(S.voir&&has('Référent technique'))jn('Affichage consulté : ce que voit '+nm(S.voir));rr();return}
  if(d.ro){const p=P(d.ro);if(t.checked&&t.value==='Directeur technique'&&S.people.some(x=>x.id!==p.id&&drs(x).includes('Directeur technique'))){toast('Il ne peut y avoir qu’un seul Directeur technique : retirez-le d’abord à '+nm(S.people.find(x=>x.id!==p.id&&drs(x).includes('Directeur technique')).id));rr();return}
  if(canEdit(p)&&canName(t.value)){const n=t.checked?[...new Set([...drs(p),t.value])]:drs(p).filter(x=>x!==t.value);if(n.length){p.roles=ORD.filter(x=>n.includes(x));jn('Rôles de '+nm(p.id)+' : '+rs(p));toast('Rôles de '+p.prenom+' : '+rs(p))}else toast('Une personne garde au moins un rôle')}rr()}
  if(d.ds){S.dep.find(x=>x.id===d.ds).st=t.value;toast('Dépense : '+t.value);rr()}
