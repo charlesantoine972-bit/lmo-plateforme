@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page d’accueil du site — Portail La Mêlée Ouverte</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+<style>
+/* Charte : docs/CHARTE-GRAPHIQUE.md. Gilroy Bold (titres) n'est pas disponible : Poppins SemiBold le remplace. */
+:root{--n:#002060;--b:#2A41EA;--g:#F1F1F1;--t:#151619;--l:#3C455E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:300 15px/1.6 Poppins,sans-serif;color:var(--t);background:var(--g)}
+h1,h2{font-weight:600;line-height:1.2;margin:0;color:var(--n)}
+strong{font-weight:600}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--n);color:#fff;padding:10px 20px}
+header img{width:34px;height:34px}
+header .nom{font-weight:600;font-size:17px}
+header a{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:#fff;font-weight:600;font-size:14px}
+header a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 40px;display:grid;gap:20px}
+.intro{background:#fff;border-left:4px solid var(--b);padding:14px 18px;border-radius:6px}
+.intro p{margin:4px 0 0}
+.bloc{background:#fff;border-radius:10px;padding:18px 20px}
+.bloc h2{font-size:20px;margin-bottom:12px}
+button{font:600 14px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--b);background:var(--b);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--b)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--n)}
+input{font:300 16px Poppins,sans-serif;padding:10px 12px;border:1px solid #7A8296;border-radius:6px;color:var(--t);background:#fff}
+.case{display:flex;align-items:center;gap:10px;font-weight:600}
+.case input{width:22px;height:22px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions[hidden]{display:none}
+.blocs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.blocs>li{border:1px solid #7A8296;border-radius:8px;background:#fff}
+.blocs>li.masque{background:var(--g)}
+.blocs>li.glisse{opacity:.4}
+.blocs>li.cible{border:2px solid var(--b)}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 10px}
+.poignee{cursor:grab;font-size:20px;color:var(--l);padding:0 4px;user-select:none}
+.ligne .nom{font-weight:600;color:var(--n);flex:1 1 160px}
+.ligne .nom small{display:block;font-weight:300;color:var(--l);font-size:12px}
+.ligne button{min-height:44px;padding:0 12px;font-size:13px}
+.ligne .case{font-size:13px;min-height:44px}
+.champs{display:grid;gap:10px;padding:4px 14px 14px;border-top:1px solid var(--g)}
+.champs[hidden]{display:none}
+.champs label{font-size:13px}
+#siteErreur{color:var(--n);font-weight:600;border-left:4px solid var(--b);padding-left:10px}
+#msgSite{min-height:1.6em;margin:0;color:var(--n);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+ <img src="../assets/symbole-lmo-blanc.svg" alt="">
+ <span class="nom">Portail La Mêlée Ouverte</span>
+ <a href="index.html#gestion-siteweb">← Retour au portail</a>
+</header>
+<main>
+ <div class="intro">
+  <strong>Page d’accueil du site.</strong>
+  <p>Les blocs dans l’ordre de la page. Déplacez-les (en les glissant, ou avec Monter et Descendre), masquez-les, modifiez leurs textes : le site se met à jour aussitôt. L’en-tête et le pied de page ne bougent pas. Un texte vidé reprend celui d’origine.</p>
+ </div>
+ <section class="bloc" aria-labelledby="tBlocs">
+  <h1 id="tBlocs" style="font-size:20px;margin-bottom:12px">Blocs de la page d’accueil</h1>
+  <p id="siteErreur" role="alert" hidden></p>
+  <ol id="blocs" class="blocs"></ol>
+  <p id="msgSite" role="status"></p>
+  <div class="actions" id="razZone"><button type="button" class="sec" id="razSite">Remettre la page d’origine</button></div>
+ </section>
+</main>
+
+<script src="../commun/site.js"></script>
+<script>
+{
+// Les blocs et leurs textes sont lus dans la page du site elle-même : le portail n'en garde pas de copie.
+const S = window.LMO_SITE, x = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const q = id => `li[data-id="${CSS.escape(id)}"]`;
+let modele = null;            // [{ id, nom, lie, champs: [{ cle, libelle, origine }] }]
+const ouverts = new Set();    // blocs dont les textes sont dépliés
+
+// Droits : mêmes rôles que pour l'écran « Site web » du portail (profil choisi dans le portail).
+const ROLES_SITE = ['Direction', 'Directeur technique', 'Référent technique', 'Manager', 'Référent', 'Administrateur', 'Éditeur'];
+function profil() {
+  try { const s = JSON.parse(localStorage.getItem('lmo-proto-v1') || 'null'); return s?.people?.find(p => p.id === s.user) || null; } catch (e) { return null; }
+}
+function autorise() {
+  const p = profil();
+  const roles = p ? (Array.isArray(p.roles) ? p.roles : p.role ? [p.role] : []) : [];
+  if (p && p.actif && roles.some(r => ROLES_SITE.includes(r))) { $('razZone').hidden = false; if ($('siteErreur').dataset.droits) { $('siteErreur').hidden = true; delete $('siteErreur').dataset.droits; } return true; }
+  $('siteErreur').dataset.droits = '1';
+  $('siteErreur').hidden = false;
+  $('siteErreur').textContent = p ? `Votre rôle (${roles.join(' · ') || 'aucun'}) ne permet pas de modifier le site.` : 'Choisissez d’abord un profil dans le portail.';
+  $('blocs').innerHTML = ''; $('razZone').hidden = true;
+  return false;
+}
+
+async function chargerSite() {
+  if (!autorise()) return;
+  try {
+    const res = await fetch('../site/copie-site-actuel.html');
+    if (!res.ok) throw new Error(res.status);
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    modele = [...doc.querySelectorAll('[data-bloc]')].map(b => ({
+      id: b.dataset.bloc, nom: b.dataset.nom || b.dataset.bloc, lie: b.dataset.lie || '',
+      champs: [...b.querySelectorAll('[data-champ]')].map(c => ({ cle: c.dataset.champ, libelle: c.dataset.libelle || c.dataset.champ, origine: c.textContent.trim() }))
+    }));
+    afficherSite();
+  } catch (e) {
+    $('siteErreur').hidden = false;
+    $('siteErreur').textContent = 'Impossible de lire la page du site. La démonstration doit être ouverte par le serveur local.';
+  }
+}
+
+function afficherSite(focus) {
+  if (!modele) return;
+  const r = S.lire(), parId = Object.fromEntries(modele.map(b => [b.id, b]));
+  const ordre = S.ordreComplet(r, modele.map(b => b.id));
+  $('blocs').innerHTML = ordre.map((id, i) => {
+    const b = parId[id], masque = r.masques.includes(id), ouvert = ouverts.has(id);
+    return `<li data-id="${x(id)}" class="${masque ? 'masque' : ''}">
+      <div class="ligne">
+        <span class="poignee" aria-hidden="true" title="Glisser pour déplacer">⠿</span>
+        <span class="nom">${i + 1}. ${x(b.nom)}${masque ? ' (masqué)' : ''}${b.lie ? `<small>${x(b.lie)}</small>` : ''}</span>
+        <button type="button" class="sec" data-action="monter" ${i === 0 ? 'disabled' : ''} aria-label="Monter le bloc ${x(b.nom)}">Monter</button>
+        <button type="button" class="sec" data-action="descendre" ${i === ordre.length - 1 ? 'disabled' : ''} aria-label="Descendre le bloc ${x(b.nom)}">Descendre</button>
+        <label class="case"><input type="checkbox" data-action="visible" aria-label="Visible : ${x(b.nom)}" ${masque ? '' : 'checked'}>Visible</label>
+        ${b.champs.length ? `<button type="button" class="sec" data-action="textes" aria-label="Textes du bloc ${x(b.nom)}" aria-expanded="${ouvert}" aria-controls="champs-${x(id)}">Textes</button>` : ''}
+      </div>
+      <div class="champs" id="champs-${x(id)}" ${ouvert ? '' : 'hidden'}>
+        ${b.champs.map(c => `<label>${x(c.libelle)}<input data-cle="${x(c.cle)}" value="${x(r.textes[c.cle] ?? c.origine)}" placeholder="${x(c.origine)}" maxlength="300"></label>`).join('')}
+      </div>
+    </li>`;
+  }).join('');
+  if (focus) document.querySelector(focus)?.focus();
+}
+
+function enregistrer(change, message) {
+  if (!autorise()) return false;
+  const r = S.lire(); change(r);
+  if (!S.ecrire(r)) { $('msgSite').textContent = 'Enregistrement impossible : le stockage du navigateur est indisponible.'; return false; }
+  $('msgSite').textContent = message; return true;
+}
+function deplacer(id, vers) {   // vers : index d'arrivée
+  const ordre = S.ordreComplet(S.lire(), modele.map(b => b.id)).filter(v => v !== id);
+  ordre.splice(Math.max(0, Math.min(vers, ordre.length)), 0, id);
+  return ordre;
+}
+const nomDe = id => modele.find(b => b.id === id)?.nom || id;
+
+$('blocs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-action]'); if (!b) return;
+  const id = b.closest('li').dataset.id, a = b.dataset.action;
+  if (a === 'textes') { ouverts.has(id) ? ouverts.delete(id) : ouverts.add(id); return afficherSite(`${q(id)} [data-action="textes"]`); }
+  const ordre = S.ordreComplet(S.lire(), modele.map(m => m.id)), i = ordre.indexOf(id);
+  const nouvel = deplacer(id, a === 'monter' ? i - 1 : i + 1);
+  if (enregistrer(r => { r.ordre = nouvel; }, `« ${nomDe(id)} » est maintenant en position ${nouvel.indexOf(id) + 1}.`)) {
+    // Le focus reste sur le même bouton, ou sur l'autre si celui-ci n'est plus possible.
+    const garde = (a === 'monter' && nouvel.indexOf(id) === 0) ? 'descendre' : (a === 'descendre' && nouvel.indexOf(id) === nouvel.length - 1) ? 'monter' : a;
+    afficherSite(`${q(id)} [data-action="${garde}"]`);
+  }
+});
+$('blocs').addEventListener('change', e => {
+  const el = e.target, id = el.closest('li').dataset.id;
+  if (el.dataset.action === 'visible') {
+    if (enregistrer(r => { r.masques = r.masques.filter(v => v !== id); if (!el.checked) r.masques.push(id); }, `« ${nomDe(id)} » ${el.checked ? 'affiché' : 'masqué'} sur le site.`))
+      afficherSite(`${q(id)} [data-action="visible"]`);
+  } else if (el.dataset.cle) {
+    const v = el.value.trim(), c = modele.flatMap(m => m.champs).find(c => c.cle === el.dataset.cle);
+    if (enregistrer(r => { if (!v || v === c.origine) delete r.textes[c.cle]; else r.textes[c.cle] = v; }, v && v !== c.origine ? `Texte « ${c.libelle} » modifié.` : `Texte « ${c.libelle} » d’origine rétabli.`))
+      if (!v) el.value = c.origine;
+  }
+});
+
+// Glisser-déposer à la souris ; Monter / Descendre font la même chose au clavier et au doigt.
+// Seule la poignée déclenche le glissement, pour pouvoir sélectionner du texte dans les champs.
+let tenu = null;
+const lacher = () => document.querySelectorAll('.blocs>li').forEach(l => { l.classList.remove('glisse', 'cible'); l.draggable = false; });
+$('blocs').addEventListener('pointerdown', e => { const p = e.target.closest('.poignee'); if (p) p.closest('li').draggable = true; });
+$('blocs').addEventListener('pointerup', () => { if (!tenu) lacher(); });
+$('blocs').addEventListener('dragstart', e => { const li = e.target.closest('li'); if (!li || e.target.closest('input')) return e.preventDefault(); tenu = li.dataset.id; li.classList.add('glisse'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', tenu); });
+$('blocs').addEventListener('dragover', e => { if (!tenu) return; e.preventDefault(); document.querySelectorAll('.blocs>li.cible').forEach(l => l.classList.remove('cible')); e.target.closest('li')?.classList.add('cible'); });
+$('blocs').addEventListener('dragend', () => { tenu = null; lacher(); });
+$('blocs').addEventListener('drop', e => {
+  e.preventDefault(); const sur = e.target.closest('li'); if (!tenu || !sur || sur.dataset.id === tenu) return;
+  const ordre = S.ordreComplet(S.lire(), modele.map(m => m.id)), id = tenu;
+  const nouvel = deplacer(id, ordre.indexOf(sur.dataset.id));
+  if (enregistrer(r => { r.ordre = nouvel; }, `« ${nomDe(id)} » est maintenant en position ${nouvel.indexOf(id) + 1}.`)) afficherSite(`${q(id)} [data-action="monter"]:not(:disabled), ${q(id)} [data-action="descendre"]`);
+});
+
+$('razSite').addEventListener('click', () => {
+  if (!autorise()) return;
+  if (S.reinitialiser()) { ouverts.clear(); afficherSite(); $('msgSite').textContent = 'La page d’accueil a retrouvé sa mise en page d’origine.'; $('razSite').focus(); }
+});
+// Une autre fenêtre a changé la page : on réaffiche, en gardant le focus sur le même bouton.
+S.ecouter(() => {
+  const a = document.activeElement; if (a?.dataset?.cle) return;
+  const li = a?.closest?.('li'), sel = li && a.dataset.action ? `${q(li.dataset.id)} [data-action="${a.dataset.action}"]` : null;
+  afficherSite(sel);
+});
+// Le profil choisi dans le portail a changé : on revérifie les droits.
+window.addEventListener('storage', e => { if (e.key === 'lmo-proto-v1' && autorise()) modele ? afficherSite() : chargerSite(); });
+
+chargerSite();
+}
+</script>
+</body>
+</html>

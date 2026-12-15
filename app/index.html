@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bureau de démonstration — La Mêlée Ouverte</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+<style>
+/* Charte : docs/CHARTE-GRAPHIQUE.md (bleu marine du site #002060, bleu #2940EA, noir #151619). */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:400 14px/1.5 Poppins,sans-serif;color:#fff;background:#002060 radial-gradient(circle at 80% 20%,#2940EA55,transparent 55%);overflow:hidden}
+#bureau{position:absolute;inset:0 0 52px 0}
+.icones{position:absolute;top:20px;left:20px;display:grid;gap:18px}
+.ico{width:104px;padding:10px 6px;border:2px solid transparent;border-radius:10px;background:none;color:#fff;font:600 13px/1.3 Poppins,sans-serif;display:grid;justify-items:center;gap:8px;cursor:pointer}
+.ico:hover{background:#ffffff1f}
+.icones:focus-within{z-index:2147483647}
+.ico:focus-visible{outline:none;border-color:#fff}
+.ico .img{width:62px;height:62px;border-radius:14px;display:grid;place-items:center}
+.ico .web{background:#fff}
+.ico .lmo{background:#2940EA}
+.ico .lmo img{width:40px;height:40px}
+.aide{position:absolute;right:24px;bottom:16px;max-width:360px;font-size:13px;color:#dfe5f5;margin:0}
+.fen{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px #0008;resize:both;min-width:320px;min-height:240px}
+.fen.active{box-shadow:0 18px 50px #000a,0 0 0 2px #2940EA}
+.barre{display:flex;align-items:center;gap:10px;background:#151619;color:#fff;padding:0 4px 0 14px;height:48px;cursor:move;user-select:none;flex:none}
+.barre .t{font-weight:600;font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre button{width:44px;height:44px;border:0;border-radius:6px;background:none;color:#fff;font:600 18px Poppins,sans-serif;cursor:pointer}
+.barre button:hover{background:#ffffff26}
+.barre button:focus-visible{outline:2px solid #fff}
+/* Écran étroit : chaque fenêtre prend tout le bureau ; la barre des tâches passe de l'une à l'autre. */
+.fen.max{min-width:0;min-height:0;left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0;resize:none}
+.fen.max .barre{cursor:default}
+.fen iframe{flex:1;border:0;width:100%;background:#fff}
+.fen.glisse iframe{pointer-events:none}
+.taches{z-index:2147483646;position:absolute;left:0;right:0;bottom:0;height:52px;background:#151619;display:flex;align-items:center;gap:8px;padding:0 12px}
+.taches button{min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#ffffff14;color:#fff;font:600 13px Poppins,sans-serif;cursor:pointer}
+.taches button[aria-pressed=true]{background:#2940EA}
+.taches button:focus-visible{outline:2px solid #fff}
+.taches .jour{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:#dfe5f5}
+.taches .jour input{min-height:36px;padding:0 8px;border:1px solid #7A8296;border-radius:6px;font:400 13px Poppins,sans-serif;background:#fff;color:#151619}
+.taches .jour input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:600px){.taches .jour label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.taches .jour input{width:130px}.taches{gap:6px;padding:0 6px}.taches button{padding:0 10px}}
+</style>
+</head>
+<body>
+<div id="bureau">
+ <div class="icones">
+  <button class="ico" type="button" data-app="site">
+   <span class="img web" aria-hidden="true">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#002060" stroke-width="2.2"><circle cx="22" cy="22" r="18"/><ellipse cx="22" cy="22" rx="8" ry="18"/><path d="M4 22h36M7 13h30M7 31h30"/><text x="22" y="26" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="600" fill="#2940EA" stroke="#fff" stroke-width="3" paint-order="stroke">www</text></svg>
+   </span>
+   Site web
+  </button>
+  <button class="ico" type="button" data-app="portail">
+   <span class="img lmo" aria-hidden="true"><img src="assets/symbole-lmo-blanc.svg" alt=""></span>
+   Portail La Mêlée Ouverte
+  </button>
+ </div>
+ <p class="aide">Démonstration : ouvrez les deux icônes, puis choisissez un profil dans le portail. Les événements publiés dans le portail apparaissent aussitôt sur le site, sans recharger.</p>
+</div>
+<nav class="taches" aria-label="Fenêtres ouvertes">
+ <button type="button" id="cote">Côte à côte</button>
+ <span id="tachesApps"></span>
+ <span class="jour"><label for="jourDemo">Date du jour</label><input type="date" id="jourDemo" min="2000-01-01" max="2999-12-31"><button type="button" id="jourVrai">Vraie date</button></span>
+</nav>
+
+<script src="commun/evenements.js"></script>
+<script>
+{
+const APPS = {
+  site: { titre: 'Site web — lameleeouverte.pro (copie de travail)', url: 'site/copie-site-actuel.html' },
+  portail: { titre: 'Portail La Mêlée Ouverte', url: 'portail/index.html#gestion' }
+};
+const bureau = document.getElementById('bureau'), fen = {};
+let z = 10;
+// Disposition : « cote » (côte à côte, recalculé quand la page change de taille) ou « libre » (fenêtres déplacées à la main).
+let mode = 'libre';
+const ETROIT = 900;
+
+function devant(id) {
+  for (const k in fen) fen[k].classList.toggle('active', k === id);
+  fen[id].style.zIndex = ++z;
+  taches();
+}
+
+// Replace toutes les fenêtres selon la taille actuelle du bureau.
+function disposer() {
+  const W = bureau.clientWidth, H = bureau.clientHeight, etroit = W < ETROIT;
+  for (const k in fen) {
+    const f = fen[k];
+    f.classList.toggle('max', etroit);
+    if (etroit) continue;
+    if (mode === 'cote' && Object.keys(fen).length === 2) { placer(k, true); continue; }
+    // Libre : la fenêtre reste dans l'écran et n'est jamais plus grande que lui.
+    const w = Math.min(f.offsetWidth, W - 20), h = Math.min(f.offsetHeight, H - 20);
+    f.style.width = w + 'px'; f.style.height = h + 'px';
+    f.style.left = Math.min(Math.max(0, f.offsetLeft), W - w) + 'px';
+    f.style.top = Math.min(Math.max(0, f.offsetTop), H - h) + 'px';
+  }
+}
+new ResizeObserver(disposer).observe(bureau);
+
+function placer(id, cote) {
+  const W = bureau.clientWidth, H = bureau.clientHeight, f = fen[id];
+  if (cote) {
+    const g = W * 0.58, m = 10;
+    Object.assign(f.style, id === 'site'
+      ? { left: m + 'px', top: m + 'px', width: (g - 1.5 * m) + 'px', height: (H - 2 * m) + 'px' }
+      : { left: (g + m / 2) + 'px', top: m + 'px', width: (W - g - 1.5 * m) + 'px', height: (H - 2 * m) + 'px' });
+  } else {
+    const d = id === 'site' ? 0 : 40;
+    Object.assign(f.style, { left: (140 + d) + 'px', top: (20 + d) + 'px', width: Math.min(1100, W - 180) + 'px', height: (H - 60) + 'px' });
+  }
+}
+
+// Ouvert comme simple fichier (aperçu, double-clic) : les fenêtres resteraient blanches. On le dit au lieu d'afficher du vide.
+const sansServeur = !/^https?:$/.test(location.protocol);
+if (sansServeur) {
+  const p = document.querySelector('.aide');
+  p.textContent = 'Cette page est ouverte comme simple fichier : les fenêtres ne peuvent pas se charger. Lancez « node outils/serveur-local.js app » depuis le dossier du projet, puis ouvrez http://localhost:8765/.';
+  p.setAttribute('role', 'alert');
+  Object.assign(p.style, { background: '#151619', padding: '14px 16px', borderRadius: '10px', color: '#fff', fontSize: '15px' });
+}
+
+function ouvrir(id) {
+  if (sansServeur) { document.querySelector('.aide').focus?.(); return; }
+  if (!fen[id]) {
+    const a = APPS[id], f = document.createElement('section');
+    f.className = 'fen'; f.setAttribute('aria-label', a.titre);
+    f.innerHTML = `<div class="barre"><span class="t">${a.titre}</span><button type="button" class="fermer" aria-label="Fermer ${a.titre}">×</button></div><iframe src="${a.url}" title="${a.titre}"></iframe>`;
+    f.querySelector('.fermer').addEventListener('click', () => { f.remove(); delete fen[id]; mode = 'libre'; taches(); document.querySelector(`.ico[data-app="${id}"]`).focus(); });
+    f.addEventListener('focusin', () => devant(id));
+    f.addEventListener('pointerdown', () => devant(id));
+    glisser(f, f.querySelector('.barre'));
+    bureau.append(f); fen[id] = f;
+    if (Object.keys(fen).length === 2) mode = 'cote';
+    placer(id, false); disposer();
+  }
+  devant(id);
+  fen[id].querySelector('iframe').focus();
+}
+
+function glisser(f, barre) {
+  barre.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button') || f.classList.contains('max')) return;
+    mode = 'libre';
+    const x0 = e.clientX - f.offsetLeft, y0 = e.clientY - f.offsetTop;
+    f.classList.add('glisse'); barre.setPointerCapture(e.pointerId);
+    const bouge = m => { f.style.left = Math.max(-f.offsetWidth + 80, m.clientX - x0) + 'px'; f.style.top = Math.min(bureau.clientHeight - 40, Math.max(0, m.clientY - y0)) + 'px'; };
+    const fin = () => { f.classList.remove('glisse'); barre.removeEventListener('pointermove', bouge); };
+    barre.addEventListener('pointermove', bouge);
+    barre.addEventListener('lostpointercapture', fin, { once: true });
+  });
+}
+
+function taches() {
+  const t = document.getElementById('tachesApps');
+  t.innerHTML = Object.keys(fen).map(k => `<button type="button" data-app="${k}" aria-pressed="${fen[k].classList.contains('active')}">${k === 'site' ? 'Site web' : 'Portail'}</button>`).join(' ');
+}
+
+document.querySelectorAll('.ico').forEach(b => b.addEventListener('click', () => ouvrir(b.dataset.app)));
+document.getElementById('tachesApps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvrir(b.dataset.app); });
+document.getElementById('cote').addEventListener('click', () => { ouvrir('site'); ouvrir('portail'); mode = 'cote'; disposer(); });
+
+const E = window.LMO_EV;
+// Date du jour de la démonstration : pour voir un événement passer de « À venir » à « Passé », sur le site et dans le portail.
+const champJour = document.getElementById('jourDemo'), vraie = document.getElementById('jourVrai');
+const jour = () => { champJour.value = E.aujourdhui(); vraie.hidden = !E.jourSimule(); };
+champJour.addEventListener('change', () => { if (champJour.value) { E.fixerAujourdhui(champJour.value); jour(); } });
+vraie.addEventListener('click', () => { E.fixerAujourdhui(''); jour(); champJour.focus(); });
+jour(); E.ecouter(jour);
+}
+</script>
+</body>
+</html>
