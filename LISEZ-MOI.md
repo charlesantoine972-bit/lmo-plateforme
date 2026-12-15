@@ -400,8 +400,8 @@ Le code de l'interface (HTML, CSS, JavaScript) pourra être réutilisé tel quel
 - **Prototype** (site public, portail et copie du site actuel pour comparer) : https://claude.ai/artifact/LMABcbpcK86PeKyakshDuB
 - **Maquette du portail interne** (écrans séparés et vue mobile) : https://claude.ai/artifact/WjfoZRPnt5YPxsPHUuRwDf
 - **Sous-main 2027** (support graphique) : https://claude.ai/artifact/J5V5ErxXqwC5U6AWvhZnG1
-- **Charte de la proposition :** bleu marine #222D57, accent #2F5BEA, polices Poppins (titres) et Inter (texte), logo LMO.
-- **Charte du site actuel :** bleu #002060, rose #CC3366, police Poppins.
+- **Charte graphique officielle** (Brand Guidelines LMO 2023, Unaniime) et couleurs du site officiel : résumées dans [docs/CHARTE-GRAPHIQUE.md](docs/CHARTE-GRAPHIQUE.md), à respecter (VALIDÉ, 15 décembre 2026). Bleu #2A41EA, noir #151619, blanc ; site : bleu marine #002060, accent #2940EA, gris #F1F1F1 ; polices Gilroy Bold (titres) et Poppins Light (texte).
+- *Ancienne palette de la proposition (bleu marine #222D57, accent #2F5BEA, Poppins et Inter) : ne suit pas la charte, à aligner.*
 - **Dépôt GitHub :** https://github.com/charlesantoine972-bit/lmo-plateforme (licence MIT, code uniquement).
 
 *Les liens des artifacts ne s'ouvrent que pour leur propriétaire tant qu'ils ne sont pas partagés. Une autre session Claude du même compte peut les lire avec les outils d'artifacts.*
