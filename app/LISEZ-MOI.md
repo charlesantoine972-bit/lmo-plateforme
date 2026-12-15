@@ -14,7 +14,9 @@ Règle : une information est saisie **une seule fois** (dans le portail) et le s
 
 ## Lancer la démonstration
 
-Depuis la racine du dépôt (Node.js suffit, rien à installer) :
+Le plus simple : double-cliquer sur `Lancer-demo-LMO.cmd` à la racine du dépôt. Il lance le serveur et ouvre la démonstration dans une fenêtre (Node.js doit être installé). Pour arrêter : fermer la fenêtre réduite « Serveur de la démonstration LMO ».
+
+À la main, depuis la racine du dépôt (Node.js suffit, rien à installer) :
 
 ```
 node outils/serveur-local.js app
