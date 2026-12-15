@@ -30,7 +30,7 @@ async function main() {
     let n = 0; const attente = new Map();
     ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && attente.has(m.id)) { attente.get(m.id)(m); attente.delete(m.id); } };
     const cdp = (method, params = {}) => new Promise((ok, ko) => { const id = ++n; attente.set(id, m => m.error ? ko(new Error(method + ' : ' + m.error.message)) : ok(m.result)); ws.send(JSON.stringify({ id, method, params })); });
-    const js = async code => (await cdp('Runtime.evaluate', { expression: `(async()=>{${code}})()`, awaitPromise: true, returnByValue: true })).result.value;
+    const js = async code => { const r = await cdp('Runtime.evaluate', { expression: `(async()=>{${code}})()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error('Erreur dans la page : ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; };
     const taille = (w, h, mobile = false) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: mobile ? 2 : 1, mobile });
     const aller = async (url, ms = 1200) => { await cdp('Page.navigate', { url }); await pause(ms); };
     const photo = async nom => { const r = await cdp('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(IMG, nom + '.png'), Buffer.from(r.data, 'base64')); console.log('capture', nom); };
@@ -72,7 +72,10 @@ async function main() {
     console.log('PDF : docs/guide/Guide-portail-LMO.pdf');
     ws.close();
   } finally {
+    const fini = new Promise(ok => edge.once('exit', ok));
     edge.kill();
+    await Promise.race([fini, pause(5000)]);
+    try { fs.rmSync(profil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
   }
 }
 main().catch(e => { console.error(e.message); process.exitCode = 1; });
