@@ -20,6 +20,6 @@ Depuis la racine du dépôt (Node.js suffit, rien à installer) :
 node outils/serveur-local.js app
 ```
 
-Puis ouvrir http://localhost:8765/ dans le navigateur, et cliquer sur « Côte à côte ». Les données de la démonstration restent dans le navigateur ; le bouton « Remettre les données de départ » du portail les efface.
+Puis ouvrir http://localhost:8765/ dans le navigateur, et cliquer sur « Côte à côte ». Les données de la démonstration restent dans le navigateur ; le bouton « Réinitialiser la démo » du portail les efface. La date du jour de la démonstration se règle dans la barre du bas du bureau.
 
 **Lecture / écriture** : `commun/evenements.js` est la seule source des événements. Le portail l'écrit, le site la lit (encart « Notre prochain événement » et liste « Nos événements ») et se redessine dès qu'elle change. Plus tard, ce même fichier parlera au serveur, sans changer les pages.

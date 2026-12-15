@@ -2,12 +2,14 @@
 // Démonstration : les données vivent dans le stockage du navigateur (même adresse pour le site et le portail).
 // Plus tard : la même interface (lire, ecrire, ecouter) parlera au serveur, sans changer les pages.
 window.LMO_EV = (() => {
-  const CLE = 'lmo.evenements.v1';
+  const CLE = 'lmo.evenements.v2';   // v2 : données de départ du portail complet
   const CLE_JOUR = 'lmo.aujourdhui.v1';
 
-  // Données de départ : les événements publics du site officiel, plus un exemple à venir.
+  // Données de départ : les événements publics du site officiel, plus les trois événements inventés du portail.
   const DEPART = [
-    { id: 'ev-exemple', titre: 'Soirée de rentrée de janvier (exemple)', date: '2027-01-21', lieu: 'Toulouse', resume: 'Événement inventé pour la démonstration : modifiez-le dans le portail.', publie: true },
+    { id: 'ag', titre: 'Assemblée générale 2027', date: '2027-01-20', heure: '18 h 30', lieu: 'Toulouse', resume: 'Bilan de l’année et vote des orientations 2027.', publie: true },
+    { id: 'jd', titre: 'Job dating — La Mêlée Ouverte', date: '2027-02-12', heure: '14 h – 18 h', lieu: 'Maison des associations, Toulouse', resume: 'Rencontres entre entreprises membres et jeunes en recherche d’apprentissage ou de stage. Entretiens de 10 minutes.', publie: true },
+    { id: 'ts', titre: 'Tournoi solidaire', date: '2027-03-14', heure: '10 h – 17 h', lieu: 'Toulouse', resume: 'Tournoi sportif au profit des actions d’insertion.', publie: false },
     { id: 'ev-2026-09-24', titre: 'La rentrée économique de La Mêlée Ouverte', date: '2026-09-24', lieu: '', resume: 'Ça y est, c’est la rentrée à La Mêlée Ouverte !…', publie: true },
     { id: 'ev-2026-06-17', titre: 'La Mêlée Au Green', date: '2026-06-17', lieu: '', resume: 'Rendez-vous sur le green pour la dernière soirée de la saison ……', publie: true },
     { id: 'ev-2026-05-21', titre: 'Le flair des décideurs', date: '2026-05-21', lieu: '', resume: 'Une soirée originale aux côtés du club ABCD pour suivre son flair….', publie: true },
