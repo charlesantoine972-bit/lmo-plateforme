@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide du portail La Mêlée Ouverte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+*{box-sizing:border-box}
+body{font-family:Poppins,Arial,sans-serif;font-weight:300;color:#151619;font-size:10.5pt;line-height:1.5;margin:0}
+h1,h2,h3{font-weight:600;color:#002060;line-height:1.2}
+h1{font-size:30pt;margin:0 0 8mm}
+h2{font-size:17pt;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #2A41EA}
+h3{font-size:12pt;margin:5mm 0 2mm}
+p{margin:0 0 3mm}
+strong{font-weight:600}
+section{break-before:page}
+.couv{height:255mm;display:flex;flex-direction:column;justify-content:space-between;background:#002060;color:#fff;padding:20mm 16mm;margin:-16mm -16mm 0}
+.couv h1{color:#fff;font-size:34pt}
+.couv p{font-size:13pt;color:#DCE1F2}
+.couv .bas{font-size:10pt;color:#DCE1F2}
+.accent{display:inline-block;width:22mm;height:3mm;background:#2A41EA;margin-bottom:8mm}
+img{display:block;width:100%;border:1px solid #D5DAEA;border-radius:3mm;margin:3mm 0 2mm}
+img{max-height:98mm;width:auto;max-width:100%}
+.petit{width:62%;max-height:none}
+.leg{font-size:9pt;color:#3C455E;margin-bottom:5mm}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:3mm 0 5mm}
+th,td{border-bottom:1px solid #D5DAEA;padding:2mm 2.5mm;text-align:left;vertical-align:top}
+th{font-weight:600;color:#002060;background:#EEF1FB}
+.cadre{background:#EEF1FB;border-left:4px solid #2A41EA;padding:3mm 4mm;margin:3mm 0 5mm;border-radius:0 2mm 2mm 0}
+ul,ol{margin:0 0 3mm;padding-left:6mm}
+li{margin-bottom:1mm}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
+.sommaire li{margin-bottom:2mm}
+</style>
+</head>
+<body>
+
+<div class="couv">
+  <div>
+    <span class="accent"></span>
+    <h1>Portail La Mêlée Ouverte</h1>
+    <p>Guide de l'application : le site, l'espace de gestion et la partie technique</p>
+  </div>
+  <div class="bas">
+    <p>Prototype de démonstration, décembre 2026</p>
+    <p>Toutes les personnes, adresses et montants de ce guide sont inventés.</p>
+  </div>
+</div>
+
+<section>
+  <h2>En une page</h2>
+  <p>Le portail réunit au même endroit ce que l'association fait aujourd'hui avec plusieurs outils : le site public, les événements, l'équipe et les comptes, les stagiaires et candidatures, les dépenses, les documents officiels.</p>
+  <div class="cadre"><strong>Une seule source.</strong> Un événement créé dans l'espace de gestion apparaît aussitôt sur le site. Il n'y a rien à recopier.</div>
+  <h3>Ce que contient la démonstration</h3>
+  <ul>
+    <li><strong>Le bureau</strong> : une page qui ouvre deux fenêtres, le site web et le portail.</li>
+    <li><strong>Le site web</strong> : une copie du site actuel, avec la vidéo, dont la page d'accueil se règle depuis le portail.</li>
+    <li><strong>Le portail</strong> : l'espace de gestion, où chaque personne ne voit que ce que son rôle lui permet.</li>
+  </ul>
+  <h3>Sommaire</h3>
+  <ol class="sommaire">
+    <li>Lancer la démonstration</li>
+    <li>Le bureau et le site web</li>
+    <li>Le portail : choisir un profil</li>
+    <li>Les rôles et les droits</li>
+    <li>Les écrans de gestion</li>
+    <li>Régler la page d'accueil du site</li>
+    <li>Le menu et l'espace Technique</li>
+    <li>La technique : assistance, dépannage, journal</li>
+    <li>Sur téléphone</li>
+    <li>Ce qui est simulé et la suite</li>
+  </ol>
+</section>
+
+<section>
+  <h2>1. Lancer la démonstration</h2>
+  <ol>
+    <li>Double-cliquer sur <strong>Lancer-demo-LMO.cmd</strong>, à la racine du dossier. Il faut Node.js sur l'ordinateur.</li>
+    <li>Le bureau de démonstration s'ouvre dans une fenêtre Edge.</li>
+    <li>Pour arrêter : fermer la fenêtre réduite « Serveur de la démonstration LMO ».</li>
+  </ol>
+  <div class="cadre">Tout se passe sur l'ordinateur : aucune donnée ne part sur Internet. Le bouton « Réinitialiser la démo » remet tout à l'état de départ.</div>
+  <h2 style="margin-top:8mm">2. Le bureau et le site web</h2>
+  <img src="img/01-bureau.png" alt="Le bureau de démonstration">
+  <p class="leg">Le bureau : deux icônes, Site web et Portail. La barre du bas permet de changer la date du jour pour voir le site évoluer.</p>
+</section>
+
+<section>
+  <h2>Le site web</h2>
+  <img src="img/02-site.png" alt="La copie du site actuel">
+  <p class="leg">La copie du site actuel. Les événements publiés dans le portail s'y affichent tout seuls, et l'encart « Aujourd'hui » suit la date du jour.</p>
+  <h2 style="margin-top:6mm">3. Le portail : choisir un profil</h2>
+  <img src="img/03-profils.png" alt="Choix du profil">
+  <p class="leg">Dans la démonstration, on choisit une personne inventée pour voir l'application avec ses droits. Dans la vraie application, chacun se connecte avec son compte.</p>
+</section>
+
+<section>
+  <h2>4. Les rôles et les droits</h2>
+  <p>Chaque personne a <strong>un ou plusieurs rôles</strong> ; ses droits s'additionnent. Elle a aussi des <strong>fonctions</strong> (Trésorier, Communication…) qui décrivent ce qu'elle fait, sans donner de droits.</p>
+  <table>
+    <tr><th>Rôle</th><th>Ce qu'il permet</th><th>Personne de la démo</th></tr>
+    <tr><td>Direction</td><td>Voit tout, nomme tout le monde, valide les dépenses</td><td>Sophie Durand</td></tr>
+    <tr><td>Directeur technique</td><td>Une seule personne, nommée par le bureau : responsable de la technique ; seul à pouvoir dépanner les comptes de la direction</td><td>Camille Roux</td></tr>
+    <tr><td>Référent technique</td><td>Fait vivre l'application : voit tout sauf le suivi des jeunes ; ne nomme pas, ne valide pas les dépenses</td><td>—</td></tr>
+    <tr><td>Manager</td><td>Tout gérer sauf valider les dépenses</td><td>Thomas Bernard</td></tr>
+    <tr><td>Référent</td><td>Jeunes, stagiaires et candidatures</td><td>Camille Roux</td></tr>
+    <tr><td>Administrateur</td><td>Comptes, événements et site</td><td>Hugo Lambert</td></tr>
+    <tr><td>Comptable</td><td>Dépenses et comptabilité</td><td>Claire Fabre</td></tr>
+    <tr><td>Éditeur</td><td>Événements, missions et site</td><td>Karim Benali, Julie Petit</td></tr>
+    <tr><td>Partenaire</td><td>Ses missions, événements, photos</td><td>Marc Leroy</td></tr>
+    <tr><td>Stagiaire</td><td>Accès limité à ses missions</td><td>Léa Martin</td></tr>
+  </table>
+  <div class="cadre"><strong>Qui nomme qui.</strong> Seule la direction donne les rôles de Direction, Directeur technique, Référent technique, Manager et Comptable. Personne ne peut modifier son propre rôle, et une personne garde toujours au moins un rôle.</div>
+</section>
+
+<section>
+  <h2>5. Les écrans de gestion</h2>
+  <img src="img/04-tableau.png" alt="Tableau de bord de la direction">
+  <p class="leg">Le tableau de bord de la direction : ce qui attend une action, les prochains événements, les raccourcis.</p>
+  <img src="img/05-evenements.png" alt="Les événements">
+  <p class="leg">Les événements : créer, modifier, publier ou masquer sur le site.</p>
+</section>
+
+<section>
+  <img src="img/06-equipe.png" alt="Équipe et comptes">
+  <p class="leg">Équipe et comptes : les rôles se cochent ; seules les cases que l'on a le droit de donner sont actives.</p>
+  <img src="img/07-depenses.png" alt="Les dépenses">
+  <p class="leg">Les dépenses : chacun déclare avec son justificatif ; la direction ou la comptable valide.</p>
+</section>
+
+<section>
+  <h2>6. Régler la page d'accueil du site</h2>
+  <img src="img/08-siteweb.png" alt="Écran Site web">
+  <p class="leg">L'écran Site web du portail, avec l'accès à l'éditeur pour les rôles autorisés.</p>
+  <img src="img/09-editeur.png" alt="Éditeur de la page d'accueil">
+  <p class="leg">L'éditeur : monter, descendre, masquer les blocs et changer leurs textes. Le site se met à jour aussitôt.</p>
+</section>
+
+<section>
+  <h2>7. Le menu et l'espace Technique</h2>
+  <p>Chacun garde <strong>un seul menu</strong>, avec toutes les catégories de son métier. La technique est une casquette en plus : pour le Référent technique et le Directeur technique, une entrée <strong>Technique ›</strong> en bas du menu ouvre un <strong>espace à part</strong>, avec son propre menu et un bouton de retour à l'accueil.</p>
+  <img src="img/10-menu-technique.png" alt="Menu de Camille Roux avec l'entrée Technique">
+  <p class="leg">Camille Roux, référente jeunes et handicap et Directrice technique : son menu habituel, et l'entrée « Technique › » en bas.</p>
+  <img src="img/11-jeunes.png" alt="Suivi des jeunes">
+  <p class="leg">Le suivi des jeunes, réservé aux référents jeunes et handicap.</p>
+</section>
+
+<section>
+  <h2>8. La technique</h2>
+  <h3>Deux rôles</h3>
+  <ul>
+    <li><strong>Référent technique</strong> (deux personnes prévues) : l'assistance et le dépannage des comptes ordinaires, les réglages, le site, le journal. Il reste sous la direction : il ne touche pas aux comptes de la direction, ne nomme personne et ne voit ni les finances ni le suivi des jeunes.</li>
+    <li><strong>Directeur technique</strong> (une seule personne) : les mêmes outils, et il est le seul à pouvoir dépanner un compte de la direction (accès perdu, compte bloqué).</li>
+  </ul>
+  <div class="cadre"><strong>Garde-fous du Directeur technique.</strong> Une seule personne, nommée par une décision écrite du bureau ; l'application refuse un deuxième. La direction peut toujours lui retirer ce rôle. Chaque intervention sur un compte de la direction est notée au journal, qu'il ne peut pas effacer, et la direction est prévenue par mail. Il ne modifie ni son propre rôle ni ses droits.</div>
+  <img src="img/12-technique.png" alt="Vue d'ensemble de l'espace Technique">
+  <p class="leg">L'espace Technique : vue d'ensemble des comptes, accès à l'assistance, au journal, aux réglages et à l'éditeur du site.</p>
+</section>
+
+<section>
+  <img src="img/13-assistance.png" alt="Assistance et dépannage">
+  <p class="leg">Assistance et dépannage : voir ce que voit une personne (ici la stagiaire, en lecture seule), puis dépanner son compte. Chaque geste est noté au journal ; une intervention sur la direction lui est signalée.</p>
+  <h2 style="margin-top:6mm">Un accès limité : la stagiaire</h2>
+  <img src="img/14-stagiaire.png" alt="Profil stagiaire">
+  <p class="leg">Léa Martin, stagiaire : un menu réduit (ses missions, l’agenda, les annonces, les événements, les photos) ; pas d’équipe, de dépenses ni de suivi des jeunes.</p>
+</section>
+
+<section>
+  <div class="deux">
+    <div>
+      <h2>9. Sur téléphone</h2>
+      <p>Le portail s'adapte à l'écran : barre d'onglets en bas, menu « Plus », et pour les profils à deux casquettes, les onglets de poste en haut.</p>
+      <p>Le bureau de démonstration s'adapte aussi à toutes les tailles d'écran.</p>
+    </div>
+    <img class="petit" src="img/15-telephone.png" alt="Le portail sur téléphone">
+  </div>
+</section>
+
+<section>
+  <h2>10. Ce qui est simulé et la suite</h2>
+  <h3>Simulé dans la démonstration</h3>
+  <ul>
+    <li>Les données restent dans le navigateur de l'ordinateur ; il n'y a pas encore de serveur ni de vraie base.</li>
+    <li>Les mails (invitations, liens de mot de passe, alertes à la direction) ne partent pas.</li>
+    <li>Les personnes sont inventées : aucune donnée réelle de l'association.</li>
+    <li>Le journal est gardé dans le navigateur : « Réinitialiser la démo » le vide. Dans la vraie application, il sera tenu sur le serveur et personne ne pourra l'effacer.</li>
+  </ul>
+  <h3>Décidé, à construire</h3>
+  <ul>
+    <li><strong>Aperçu des rôles en temps réel</strong> : dans Équipe et comptes, quand on coche un rôle, on voit aussitôt ce que la personne verra.</li>
+        <li><strong>Outils de la technique</strong> : corbeille, retour à une sauvegarde (Directeur technique), modification sans code des listes, des modèles de mails et du formulaire de candidature.</li>
+    <li>Les droits des rôles, eux, ne se modifient pas sans code : ils restent une décision de l'association.</li>
+  </ul>
+  <h3>À voir avec l'association</h3>
+  <ul>
+    <li>La décision écrite du bureau qui crée les rôles techniques, et l'engagement de confidentialité.</li>
+    <li>L'hébergement, les sauvegardes et le rôle du sous-traitant informatique.</li>
+  </ul>
+</section>
+
+</body>
+</html>
